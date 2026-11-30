@@ -1,0 +1,150 @@
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { api } from './api.js';
+import { DATA, resetQuestions } from './lib/model.js';
+import { applyOverrides, applyServicePrices } from './lib/overrides.js';
+import { setStageRegistry } from './lib/funnel.js';
+import Logo from './components/Logo.jsx';
+
+const AuthCtx = createContext(null);
+export const useAuth = () => useContext(AuthCtx);
+
+export const ROLE_NAME = { admin: 'Platforma admini', rahbar: 'Rahbar', yordamchi: 'Rahbar yordamchisi', pm: 'Project manager', pm_yordamchi: 'PM yordamchisi', shogird: 'Shogird', xodim: 'Xodim (rolsiz)' };
+// Barcha bizneslarni ko'radigan rollar; qolganlari faqat o'ziga biriktirilganlarini ko'radi
+export const SEES_ALL = ['admin', 'rahbar', 'yordamchi'];
+export const MEMBER_NAME = { pm: 'Project manager', pm_yordamchi: 'PM yordamchisi', shogird: 'Shogird', kuzatuvchi: 'Kuzatuvchi (faqat ko‘rish)' };
+
+// Admin kiritgan savol o'zgarishlari sahifa ochilganda bir marta qo'llanadi
+let overridesApplied = false;
+export function useOverridesOnce(list) {
+  if (list && !overridesApplied) { overridesApplied = true; applyOverrides(DATA, list); resetQuestions(); }
+}
+
+function Shell({ children }) {
+  return (
+    <>
+      <header><div className="wrap hd"><Logo /></div></header>
+      <section className="screen"><div className="wrap" style={{ maxWidth: 460 }}>{children}</div></section>
+    </>
+  );
+}
+const Err = ({ children }) => (children ? <div className="note" style={{ borderColor: 'var(--red)', background: 'var(--red-l)', color: '#8A1422' }}>{children}</div> : null);
+
+function LoginForm({ setup, onDone }) {
+  const [f, setF] = useState({ login: '', name: '', password: '', password2: '' });
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+  const set = k => e => setF({ ...f, [k]: e.target.value });
+  async function submit(e) {
+    e.preventDefault();
+    if (setup && f.password !== f.password2) { setErr('Parollar bir xil emas.'); return; }
+    setBusy(true); setErr('');
+    try { onDone(await (setup ? api.setup({ login: f.login, name: f.name, password: f.password }) : api.login({ login: f.login, password: f.password }))); }
+    catch (e2) { setErr(e2.message); setBusy(false); }
+  }
+  return (
+    <Shell>
+      <form className="card pad" onSubmit={submit}>
+        <h2 style={{ marginBottom: 6 }}>{setup ? 'Platformani sozlash' : 'Tizimga kirish'}</h2>
+        <p style={{ color: 'var(--muted)', fontSize: 13.5, marginBottom: 16 }}>
+          {setup ? 'Birinchi hisob — platforma admini. Keyin shu hisob orqali rahbar va xodimlar uchun login yaratasiz.' : 'Login va parolni platforma admini beradi.'}
+        </p>
+        <div className="fld"><label>Login</label><input value={f.login} onChange={set('login')} autoFocus autoComplete="username" /></div>
+        {setup && <div className="fld"><label>Ism-familiya</label><input value={f.name} onChange={set('name')} autoComplete="name" /></div>}
+        <div className="fld"><label>Parol{setup ? ' (kamida 8 belgi)' : ''}</label><input type="password" value={f.password} onChange={set('password')} autoComplete={setup ? 'new-password' : 'current-password'} /></div>
+        {setup && <div className="fld"><label>Parolni takrorlang</label><input type="password" value={f.password2} onChange={set('password2')} autoComplete="new-password" /></div>}
+        <Err>{err}</Err>
+        <button className="btn" disabled={busy} style={{ marginTop: 6, width: '100%' }}>{setup ? 'Admin hisobini yaratish' : 'Kirish'}</button>
+      </form>
+    </Shell>
+  );
+}
+
+export function PasswordForm({ forced, onDone, onCancel }) {
+  const [f, setF] = useState({ current: '', password: '', password2: '' });
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+  const set = k => e => setF({ ...f, [k]: e.target.value });
+  async function submit(e) {
+    e.preventDefault();
+    if (f.password !== f.password2) { setErr('Yangi parollar bir xil emas.'); return; }
+    setBusy(true); setErr('');
+    try { await api.password({ current: f.current, password: f.password }); onDone(); }
+    catch (e2) { setErr(e2.message); setBusy(false); }
+  }
+  return (
+    <form className="card pad" onSubmit={submit}>
+      <h2 style={{ marginBottom: 6 }}>{forced ? 'Yangi parol o‘rnating' : 'Parolni almashtirish'}</h2>
+      {forced && <p style={{ color: 'var(--muted)', fontSize: 13.5, marginBottom: 16 }}>Sizga vaqtinchalik parol berilgan. Davom etish uchun o‘zingizning parolingizni o‘rnating.</p>}
+      <div className="fld"><label>{forced ? 'Vaqtinchalik parol' : 'Joriy parol'}</label><input type="password" value={f.current} onChange={set('current')} autoFocus autoComplete="current-password" /></div>
+      <div className="fld"><label>Yangi parol (kamida 8 belgi)</label><input type="password" value={f.password} onChange={set('password')} autoComplete="new-password" /></div>
+      <div className="fld"><label>Yangi parolni takrorlang</label><input type="password" value={f.password2} onChange={set('password2')} autoComplete="new-password" /></div>
+      <Err>{err}</Err>
+      <div style={{ display: 'flex', gap: 10, marginTop: 6 }}>
+        <button className="btn" disabled={busy} style={{ flex: 1 }}>Saqlash</button>
+        {onCancel && <button type="button" className="btn ghost" onClick={onCancel}>Bekor qilish</button>}
+      </div>
+    </form>
+  );
+}
+
+/* Kirish darvozasi: foydalanuvchi aniqlanmaguncha ichki sahifalar chizilmaydi */
+export function AuthGate({ children }) {
+  const [st, setSt] = useState({ loading: true });
+
+  const load = async () => {
+    try {
+      const me = await api.me();
+      let overrides = null;
+      if (me.user && !me.user.mustChange) {
+        overrides = await api.overrides().catch(() => []);
+        applyServicePrices(DATA, await api.servicePrices().catch(() => ({}))); // standart narxlar
+        setStageRegistry(await api.funnelStages().catch(() => [])); // voronka bosqichlari (admin sozlamasi)
+      }
+      setSt({ loading: false, ...me, overrides });
+    } catch (e) { setSt({ loading: false, error: e.message }); }
+  };
+  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    const lost = () => setSt(s => (s.user ? { loading: false, user: null, setup: false } : s));
+    window.addEventListener('auth-lost', lost);
+    return () => window.removeEventListener('auth-lost', lost);
+  }, []);
+
+  if (st.loading) return <div className="wrap"><div className="card pad empty" style={{ marginTop: 30 }}>Yuklanmoqda…</div></div>;
+  if (st.error) return <Shell><div className="card pad empty"><span className="em">⚠️</span>Serverga ulanib bo‘lmadi: {st.error}<div style={{ marginTop: 14 }}><button className="btn" onClick={load}>Qayta urinish</button></div></div></Shell>;
+  // Kirgandan keyin sahifa to'liq qayta yuklanadi — savollar (admin o'zgarishlari bilan) toza holatdan quriladi
+  if (!st.user) return <LoginForm setup={st.setup} onDone={() => window.location.reload()} />;
+  if (st.user.mustChange) return <Shell><PasswordForm forced onDone={() => window.location.reload()} /></Shell>;
+
+  useOverridesOnce(st.overrides || []);
+  const logout = async () => { try { await api.logout(); } catch { /* baribir chiqamiz */ } window.location.href = '/'; };
+  const u = st.user;
+  const value = { user: u, canCreate: st.canCreate, logout, isFull: u.role === 'admin' || u.role === 'rahbar', isAdmin: u.role === 'admin' };
+  return <AuthCtx.Provider value={value}>{children}</AuthCtx.Provider>;
+}
+
+/* Sarlavhadagi foydalanuvchi menyusi */
+export function UserMenu() {
+  const { user, logout } = useAuth();
+  const [open, setOpen] = useState(false);
+  const [pw, setPw] = useState(false);
+  return (
+    <div className="umenu no-print">
+      <button className="umenu-b" onClick={() => setOpen(!open)} title={ROLE_NAME[user.role]}>
+        <i>{(user.name || '?').trim().charAt(0).toUpperCase()}</i><span>{user.name}</span>
+      </button>
+      {open && (
+        <div className="umenu-p" onMouseLeave={() => setOpen(false)}>
+          <div className="umenu-h"><b>{user.name}</b><small>{ROLE_NAME[user.role]} · {user.login}</small></div>
+          <button onClick={() => { setPw(true); setOpen(false); }}>🔑 Parolni almashtirish</button>
+          <button onClick={logout}>↩ Chiqish</button>
+        </div>
+      )}
+      {pw && (
+        <div className="mo" onMouseDown={e => { if (e.target === e.currentTarget) setPw(false); }}>
+          <div style={{ width: 'min(440px, 94vw)' }}><PasswordForm onDone={() => { setPw(false); window.alert('Parol almashtirildi.'); }} onCancel={() => setPw(false)} /></div>
+        </div>
+      )}
+    </div>
+  );
+}

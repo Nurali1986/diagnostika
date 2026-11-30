@@ -1,0 +1,7 @@
+Investor uchun demo hisob (faqat ko'rish)
+=========================================
+Login:  investor
+Parol:  merp-vx3j-jzwv
+Ko'radigan biznes: Bolajon xususiy maktabi — 2026 noyabr (rol: Kuzatuvchi)
+
+Taqdimotdan keyin: Foydalanuvchilar sahifasida «Investor (demo)» hisobini «Bloklash» qiling.
