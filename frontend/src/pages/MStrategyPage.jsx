@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { useDiag } from './DiagLayout.jsx';
-import { getQuestions, scoreOf } from '../lib/model.js';
+import { scoreOf } from '../lib/model.js';
+import { questionsFor } from '../lib/tiers.js';
+
 import { STAGES, ONLINE, OFFLINE, NONE, FIELDS, MONTHS, METHOD_INFO, cell, mkey, mostUsed, filled, copyMonth } from '../lib/mstrategy.js';
 
 const FIELD_LIST = { on: ONLINE, off: OFFLINE };
@@ -35,7 +37,7 @@ export default function MStrategyPage() {
     put({ cells: { ...cells, [k]: { ...cur, [stage]: { ...(cur[stage] || {}), [f]: v } } } });
   };
   const scores = useMemo(() => {
-    const c = diag.cjm || {}, qs = getQuestions('cjm', c.ind), out = {};
+    const c = diag.cjm || {}, qs = questionsFor(diag, 'cjm'), out = {};
     STAGES.forEach(s => { const r = scoreOf(qs.filter(q => q.block.id === s.block), c.ans || {}); if (r.answered) out[s.key] = r.pct; });
     return out;
   }, [diag.cjm]);

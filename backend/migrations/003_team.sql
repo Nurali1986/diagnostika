@@ -19,7 +19,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS users_login_uq ON users (lower(login));
 -- pm / pm_yordamchi / shogird — xodimning lavozimi: huquqlari «xodim» bilan bir xil (faqat biriktirilgan bizneslar),
 -- biznesga biriktirilganda shu rol avtomatik taklif qilinadi.
 ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check;
-ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('admin', 'rahbar', 'yordamchi', 'pm', 'pm_yordamchi', 'shogird', 'xodim'));
+ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('admin', 'rahbar', 'yordamchi', 'pm', 'pm_yordamchi', 'shogird', 'xodim', 'ega')); -- ro'yxat 010 bilan bir xil: migratsiyalar har ishga tushishda qayta bajariladi
 
 CREATE TABLE IF NOT EXISTS sessions (
   token_hash text PRIMARY KEY,

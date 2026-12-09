@@ -6,6 +6,8 @@ import { getQuestions, getBlocks, scoreOf } from '../lib/model.js';
 import { diffDiag } from '../lib/sync.js';
 import { UserMenu, useOverridesOnce, MEMBER_NAME } from '../auth.jsx';
 import Sidebar from './Sidebar.jsx';
+import { questionsFor } from '../lib/tiers.js';
+
 import { setStageRegistry } from '../lib/funnel.js';
 
 const DiagCtx = createContext(null);
@@ -34,7 +36,7 @@ export function scoreSnapshot(diag) {
   const out = { blocks: {} };
   let sum = 0, n = 0;
   ['cjm', 'ejm'].forEach(kind => {
-    const st = diag[kind] || {}, ans = st.ans || {}, qs = getQuestions(kind, st.ind);
+    const st = diag[kind] || {}, ans = st.ans || {}, qs = questionsFor(diag, kind);
     const s = scoreOf(qs, ans);
     out[kind] = s.answered ? s.pct : null;
     if (s.answered) { sum += s.pct; n++; }
@@ -154,9 +156,9 @@ export default function DiagLayout() {
   const fullEdit = access.edit && !access.blocks; // profil, yo'nalish, voronka va h.k. ni o'zgartira oladi
   const prog = kind => {
     const st = diag[kind] || {};
-    const total = getQuestions(kind, st.ind).length;
-    const n = Object.values(st.ans || {}).filter(a => a && a.v).length;
-    return `${Math.min(n, total)}/${total}`;
+    const qs = questionsFor(diag, kind), ans = st.ans || {};
+    const n = qs.filter(q => ans[q.id]?.v).length;
+    return `${n}/${qs.length}`;
   };
   const setMembers = members => { cur.current = { ...cur.current, members }; synced.current = { ...synced.current, members }; setDiag(cur.current); };
   const setShareToken = share_token => { cur.current = { ...cur.current, share_token }; synced.current = { ...synced.current, share_token }; setDiag(cur.current); };

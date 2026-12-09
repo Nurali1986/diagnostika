@@ -1,5 +1,6 @@
 // SSP jadvali: «Taklif etilayotgan tizim»ga N oyda erishish uchun oyma-oy va kunma-kun REJA, hamda kiritilgan FAKT bilan solishtirish.
-import { getQuestions, scoreOf } from './model.js';
+import { scoreOf } from './model.js';
+import { questionsFor } from './tiers.js';
 import { STAGES, funnelCfg, normBench, defaultTarget, defaultMultiplier, targetReport, totalSales } from './funnel.js';
 
 /* ---------- Sana yordamchilari (mahalliy vaqt, 'YYYY-MM-DD') ---------- */
@@ -38,7 +39,7 @@ export function targetOf(diag, benchAll) {
   const cjm = diag.cjm || {}, ejm = diag.ejm || {};
   const cfg = funnelCfg(diag.funnel);
   const bench = normBench((benchAll || {})[cjm.ind || 'universal'] || (benchAll || {}).universal);
-  const c = scoreOf(getQuestions('cjm', cjm.ind), cjm.ans || {}), e = scoreOf(getQuestions('ejm', ejm.ind), ejm.ans || {});
+  const c = scoreOf(questionsFor(diag, 'cjm'), cjm.ans || {}), e = scoreOf(questionsFor(diag, 'ejm'), ejm.ans || {});
   const overall = c.answered && e.answered ? (c.pct + e.pct) / 2 : c.answered ? c.pct : e.answered ? e.pct : 0;
   const target = cfg.target || defaultTarget(cfg.vals, defaultMultiplier(overall / 100));
   return { cfg, bench, target, T: targetReport(cfg, bench, target) };

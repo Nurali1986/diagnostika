@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   hashPassword, checkPassword, passwordProblem, newToken, tokenHash, SESSION_DAYS, readCookie, sessionCookie,
-  loginBlocked, loginFailed, loginOk, ROLES, MEMBER_ROLES, HELPER_PERMS, isFull, seesAll, canCreateBiz, accessOf,
+  loginBlocked, loginFailed, loginOk, ROLES, MEMBER_ROLES, HELPER_PERMS, isFull, seesAll, canCreateBiz, accessOf, TIERS,
 } from './auth.js';
 
 const PORT = process.env.PORT || 3001;
@@ -111,8 +111,36 @@ app.post('/api/auth/setup', wrap(async (req, res) => {
   res.status(201).json({ user: pubUser(user), canCreate: true });
 }));
 
+// Biznes egasi o'zi ro'yxatdan o'tadi: telefon raqami login bo'ladi, birinchi biznesi «Ekspress» (bepul) tarifda yaratiladi
+const normPhone = v => { const d = String(v || '').replace(/\D/g, ''); return d.length === 9 ? '998' + d : d; };
+app.post('/api/auth/register', wrap(async (req, res) => {
+  const b = req.body || {};
+  const name = str(b.name, 120), biz = cleanName(b.business), phone = normPhone(b.phone);
+  const key = `reg|${req.ip}`;
+  if (loginBlocked(key)) return fail(res, 429, 'Juda ko‘p urinish. Birozdan keyin qayta urinib ko‘ring.');
+  if (!name) return fail(res, 400, 'Ismingizni kiriting');
+  if (!/^998\d{9}$/.test(phone)) return fail(res, 400, 'Telefon raqamini to‘liq kiriting, masalan: +998 90 123 45 67');
+  if (!biz) return fail(res, 400, 'Biznesingiz nomini kiriting');
+  const pp = passwordProblem(b.password);
+  if (pp) return fail(res, 400, pp);
+  loginFailed(key); // har bir ro'yxatdan o'tish urinishi hisoblanadi (bir IP dan ko'p hisob ochishga to'siq)
+  const user = await tx(async c => {
+    const ex = await c.query('SELECT 1 FROM users WHERE lower(login) = $1', [phone]);
+    if (ex.rows[0]) return null;
+    const u = (await c.query(`INSERT INTO users (login, name, pass_hash, role, phone) VALUES ($1,$2,$3,'ega',$1) RETURNING *`, [phone, name, hashPassword(b.password)])).rows[0];
+    const d = (await c.query(`INSERT INTO diagnostics (name, created_by, tier) VALUES ($1,$2,'free') RETURNING id`, [biz, u.id])).rows[0];
+    await c.query(`INSERT INTO members (diag_id, user_id, role) VALUES ($1,$2,'egasi')`, [d.id, u.id]);
+    return { ...u, firstDiag: d.id };
+  });
+  if (!user) return fail(res, 409, 'Bu telefon raqami bilan hisob allaqachon bor. «Kirish» orqali kiring.');
+  await startSession(req, res, user.id);
+  res.status(201).json({ user: pubUser(user), canCreate: true, firstDiag: user.firstDiag });
+}));
+
 app.post('/api/auth/login', wrap(async (req, res) => {
-  const login = str(req.body?.login, 60) || '', pw = typeof req.body?.password === 'string' ? req.body.password : '';
+  let login = str(req.body?.login, 60) || '';
+  if (/^[+\d\s()-]{9,}$/.test(login)) login = normPhone(login); // telefon raqami: +998 90 123-45-67 → 998901234567
+  const pw = typeof req.body?.password === 'string' ? req.body.password : '';
   const key = `${req.ip}|${login.toLowerCase()}`;
   if (loginBlocked(key)) return fail(res, 429, 'Juda ko‘p urinish. 10 daqiqadan keyin qayta urinib ko‘ring.');
   const { rows } = await pool.query('SELECT * FROM users WHERE lower(login) = lower($1)', [login]);
@@ -251,7 +279,8 @@ const membersOf = async id => (await pool.query(
 app.get('/api/diagnostics', ready, wrap(async (req, res) => {
   const all = seesAll(req.user);
   const { rows } = await pool.query(`
-    SELECT d.id, d.name, d.created_at, d.updated_at, d.contract, d.share_token IS NOT NULL AS shared,
+    SELECT d.id, d.name, d.created_at, d.updated_at, d.contract, d.share_token IS NOT NULL AS shared, d.tier, d.tier_request,
+           (SELECT json_build_object('name', u.name, 'phone', u.phone) FROM members m JOIN users u ON u.id = m.user_id WHERE m.diag_id = d.id AND m.role = 'egasi' LIMIT 1) AS owner,
            (SELECT count(*) FROM jsonb_object_keys(CASE WHEN jsonb_typeof(d.cjm->'ans')='object' THEN d.cjm->'ans' ELSE '{}'::jsonb END))::int AS cjm_answered,
            (SELECT count(*) FROM jsonb_object_keys(CASE WHEN jsonb_typeof(d.ejm->'ans')='object' THEN d.ejm->'ans' ELSE '{}'::jsonb END))::int AS ejm_answered,
            coalesce(nullif(d.cjm->>'ind',''),'universal') AS ind,
@@ -270,7 +299,7 @@ app.get('/api/diagnostics', ready, wrap(async (req, res) => {
   res.json(rows.map(r => {
     const acc = accessOf(req.user, r.my_role ? { role: r.my_role, blocks: r.my_blocks } : null);
     const out = { id: r.id, name: r.name, created_at: r.created_at, updated_at: r.updated_at, cjm_answered: r.cjm_answered, ejm_answered: r.ejm_answered,
-      ind: r.ind, team: r.team, score: r.score, tasks: r.tasks, shared: r.shared, access: acc };
+      ind: r.ind, team: r.team, score: r.score, tasks: r.tasks, shared: r.shared, access: acc, tier: r.tier, tier_request: r.tier_request, owner: seesAll(req.user) ? r.owner : undefined };
     if (acc.money) Object.assign(out, { contract: r.contract, distributed: r.distributed, paid: r.paid });
     return out;
   }));
@@ -280,8 +309,13 @@ app.post('/api/diagnostics', ready, wrap(async (req, res) => {
   if (!canCreateBiz(req.user)) return fail(res, 403, 'Biznes qo‘shish huquqi yo‘q');
   const name = cleanName(req.body?.name);
   if (!name) return fail(res, 400, 'Biznes nomini kiriting (200 belgigacha)');
-  const { rows } = await pool.query('INSERT INTO diagnostics (name, created_by) VALUES ($1, $2) RETURNING id, name', [name, req.user.id]);
-  res.status(201).json(rows[0]);
+  const owner = req.user.role === 'ega';
+  const row = await tx(async c => {
+    const d = (await c.query('INSERT INTO diagnostics (name, created_by, tier) VALUES ($1, $2, $3) RETURNING id, name', [name, req.user.id, owner ? 'free' : null])).rows[0];
+    if (owner) await c.query(`INSERT INTO members (diag_id, user_id, role) VALUES ($1,$2,'egasi')`, [d.id, req.user.id]);
+    return d;
+  });
+  res.status(201).json(row);
 }));
 
 app.get('/api/diagnostics/:id', withDiag('view', '*'), wrap(async (req, res) => {
@@ -361,6 +395,55 @@ app.patch('/api/diagnostics/:id', withDiag('edit'), wrap(async (req, res) => {
 app.delete('/api/diagnostics/:id', withDiag('del'), wrap(async (req, res) => {
   await pool.query('DELETE FROM diagnostics WHERE id = $1', [req.params.id]);
   res.status(204).end();
+}));
+
+/* ---------- Tarif ---------- */
+// Tarifni rahbar/admin o'zgartiradi (to'lov qabul qilingach). null — tarifsiz (barcha savollar).
+app.put('/api/diagnostics/:id/tier', only('admin', 'rahbar'), wrap(async (req, res) => {
+  const t = req.body?.tier;
+  if (t !== null && !TIERS.includes(t)) return fail(res, 400, 'Tarif noto‘g‘ri');
+  const { rowCount } = await pool.query('UPDATE diagnostics SET tier = $1, tier_request = NULL WHERE id = $2', [t, req.params.id]);
+  if (!rowCount) return fail(res, 404, 'Biznes topilmadi');
+  res.json({ tier: t });
+}));
+// Biznes egasi yuqori tarifga so'rov yuboradi — rahbar bosh sahifada ko'radi va bog'lanadi
+app.post('/api/diagnostics/:id/tier-request', withDiag('edit'), wrap(async (req, res) => {
+  const t = req.body?.tier;
+  if (!TIERS.includes(t) || t === 'free') return fail(res, 400, 'Tarif noto‘g‘ri');
+  const reqObj = { tier: t, at: new Date().toISOString(), user_id: req.user.id, name: req.user.name, phone: req.user.phone || req.user.login };
+  await pool.query('UPDATE diagnostics SET tier_request = $1::jsonb WHERE id = $2', [JSON.stringify(reqObj), req.params.id]);
+  res.json({ tier_request: reqObj });
+}));
+
+/* ---------- So'rovlar: konsultatsiya va tarif (ism, telefon, manzil) ---------- */
+app.post('/api/diagnostics/:id/requests', withDiag('edit'), wrap(async (req, res) => {
+  const b = req.body || {};
+  const kind = b.kind === 'tier' ? 'tier' : b.kind === 'consult' ? 'consult' : null;
+  if (!kind) return fail(res, 400, 'So‘rov turi noto‘g‘ri');
+  const tier = kind === 'tier' ? b.tier : null;
+  if (kind === 'tier' && (!TIERS.includes(tier) || tier === 'free')) return fail(res, 400, 'Tarif noto‘g‘ri');
+  const name = str(b.name, 120) || '', phone = normPhone(b.phone), address = str(b.address, 300) || '', note = str(b.note, 1000) || '';
+  if (name.length < 3) return fail(res, 400, 'Ism va familiyani kiriting');
+  if (!/^998\d{9}$/.test(phone)) return fail(res, 400, 'Telefon raqamini to‘liq kiriting, masalan: +998 90 123 45 67');
+  if (address.length < 3) return fail(res, 400, 'Manzilni kiriting');
+  const r = (await pool.query(`INSERT INTO requests (diag_id, user_id, kind, tier, from_tier, name, phone, address, note)
+    VALUES ($1,$2,$3,$4,(SELECT tier FROM diagnostics WHERE id = $1),$5,$6,$7,$8) RETURNING *`,
+    [req.params.id, req.user.id, kind, tier, name, phone, address, note])).rows[0];
+  if (kind === 'tier') {
+    const reqObj = { tier, at: r.created_at, user_id: req.user.id, name, phone, address };
+    await pool.query('UPDATE diagnostics SET tier_request = $1::jsonb WHERE id = $2', [JSON.stringify(reqObj), req.params.id]);
+  }
+  res.json(r);
+}));
+app.get('/api/requests', only('admin', 'rahbar'), wrap(async (req, res) => {
+  const { rows } = await pool.query(`SELECT r.*, d.name AS diag_name, d.tier AS cur_tier FROM requests r LEFT JOIN diagnostics d ON d.id = r.diag_id ORDER BY r.status = 'done', r.created_at DESC LIMIT 500`);
+  res.json(rows);
+}));
+app.patch('/api/requests/:rid', only('admin', 'rahbar'), wrap(async (req, res) => {
+  const st = req.body?.status === 'done' ? 'done' : 'new';
+  const { rows } = await pool.query('UPDATE requests SET status = $1 WHERE id = $2 RETURNING *', [st, req.params.rid]);
+  if (!rows.length) return fail(res, 404, 'So‘rov topilmadi');
+  res.json(rows[0]);
 }));
 
 /* ---------- Jamoa ---------- */

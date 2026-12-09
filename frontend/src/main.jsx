@@ -23,6 +23,10 @@ import ContentPage from './pages/ContentPage.jsx';
 import MStrategyPage from './pages/MStrategyPage.jsx';
 import FModelPage from './pages/FModelPage.jsx';
 import { InstrumentSoon } from './pages/Sidebar.jsx';
+import AuditSwitch from './pages/ExpressAudit.jsx';
+import TarifPage from './pages/TarifPage.jsx';
+import ConsultPage from './pages/ConsultPage.jsx';
+import AdminRequests from './pages/AdminRequests.jsx';
 
 // Ichki sahifalar faqat tizimga kirgan foydalanuvchiga ochiladi
 const Private = () => <AuthGate><Outlet /></AuthGate>;
@@ -43,14 +47,16 @@ createRoot(document.getElementById('root')).render(
         <Route path="/" element={<Home />} />
         <Route path="/d/:id" element={<DiagLayout />}>
           <Route index element={<Dashboard />} />
-          <Route path="cjm" element={<AuditPage kind="cjm" key="cjm" />} />
+          <Route path="cjm" element={<AuditSwitch kind="cjm" key="cjm" />} />
+          <Route path="tarif" element={<TarifPage />} />
+          <Route path="konsultatsiya" element={<ConsultPage />} />
           <Route path="bottleneck" element={<Bottleneck />} />
           <Route path="profil" element={<Need can={d => d.fullEdit}><ProfilePage /></Need>} />
-          <Route path="yonalish" element={<Need can={d => d.fullEdit}><IndustryPage /></Need>} />
+          <Route path="yonalish" element={<Navigate to="../profil" replace />} /> {/* yo‘nalish endi Kompaniya profilida tanlanadi */}
           <Route path="muammolar" element={<ProblemsPage />} />
           <Route path="reja" element={<RoadmapPage />} />
           <Route path="taklif" element={<Need can={d => d.access.money}><ProposalPage /></Need>} />
-          <Route path="ejm" element={<AuditPage kind="ejm" key="ejm" />} />
+          <Route path="ejm" element={<AuditSwitch kind="ejm" key="ejm" />} />
           <Route path="ssp" element={<SspPage />} />
           <Route path="ishlar" element={<TasksPage />} />
           <Route path="tannarx" element={<TannarxPage />} />
@@ -63,6 +69,7 @@ createRoot(document.getElementById('root')).render(
           <Route path="progress" element={<ProgressPage />} />
         </Route>
         <Route path="/admin/users" element={<Only><AdminUsers /></Only>} />
+        <Route path="/admin/arizalar" element={<Only><AdminRequests /></Only>} />
         <Route path="/admin/savollar" element={<Only admin><AdminQuestions /></Only>} />
         <Route path="/admin/voronka" element={<Only admin><AdminStages /></Only>} />
         <Route path="/admin/narxlar" element={<Only><AdminPrices /></Only>} />

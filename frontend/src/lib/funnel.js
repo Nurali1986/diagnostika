@@ -126,7 +126,7 @@ export function funnelCfg(funnel) {
   const f = funnel || {};
   const vals = {}, labels = {};
   ALL_STAGES.forEach(s => {
-    vals[s.key] = num(f.vals?.[s.key], s.val);
+    vals[s.key] = num(f.vals?.[s.key], 0); // kiritilmagan bosqich — 0 (namunaviy son emas)
     labels[s.key] = String(f.labels?.[s.key] || '').trim() || s.label;
   });
   return {

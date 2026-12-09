@@ -4,6 +4,7 @@ import { api } from '../api.js';
 import Logo from '../components/Logo.jsx';
 import { useAuth, UserMenu, MEMBER_NAME, ROLE_NAME, SEES_ALL } from '../auth.jsx';
 import { fmtSum } from '../lib/report.js';
+import { tierOf } from '../lib/tiers.js';
 
 const p2 = n => String(n).padStart(2, '0');
 const fmtDate = s => { const d = new Date(s); return `${p2(d.getDate())}.${p2(d.getMonth() + 1)}.${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}`; };
@@ -18,6 +19,7 @@ export function TopBar() {
       <Logo />
       <nav className="nav tabs">
         <NavLink to="/" end className={tab}>🗂️ Bizneslar</NavLink>
+        {isFull && <NavLink to="/admin/arizalar" className={tab}>📨 Arizalar</NavLink>}
         {isFull && <NavLink to="/admin/users" className={tab}>👤 Foydalanuvchilar</NavLink>}
         {isAdmin && <NavLink to="/admin/savollar" className={tab}>📝 Savollar</NavLink>}
         {isFull && <NavLink to="/admin/narxlar" className={tab}>💵 Xizmatlar narxi</NavLink>}
@@ -111,7 +113,9 @@ export default function Home() {
                 {items.map(d => (
                   <tr key={d.id}>
                     <td><Link to={`/d/${d.id}`} className="home-name">{d.name}</Link>
-                      {MEMBER_NAME[d.access.role] && <div><span className="role-tag">{MEMBER_NAME[d.access.role]}</span></div>}</td>
+                      {MEMBER_NAME[d.access.role] && d.access.role !== 'egasi' && <div><span className="role-tag">{MEMBER_NAME[d.access.role]}</span></div>}
+                      {d.tier && <div><span className="role-tag tf-tag">{tierOf(d.tier)?.name}</span>{d.owner && <small className="mu"> · {d.owner.name}, +{d.owner.phone}</small>}</div>}
+                      {d.tier_request && <div><Link to={`/d/${d.id}/tarif`} className="tf-req">So‘rov: «{tierOf(d.tier_request.tier)?.name}» tarifi</Link></div>}</td>
                     <td>{pmOf(d) ? <><b>{pmOf(d)}</b><small style={{ color: 'var(--muted)' }}> · PM</small></> : <span style={{ color: 'var(--muted)' }}>PM tayinlanmagan</span>}
                       {d.team.length > 1 && <div style={{ color: 'var(--muted)', fontSize: 12.5 }}>+ {d.team.length - 1} kishi</div>}</td>
                     <td>{d.score?.overall != null ? <b>{String(d.score.overall).replace('.', ',')}%</b> : '—'}

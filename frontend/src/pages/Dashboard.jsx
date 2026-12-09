@@ -2,6 +2,7 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDiag } from './DiagLayout.jsx';
 import { getBlocks, getQuestions, effAns, scoreOf, stageScores, internalScore, deltaPct, driversOf, fmtNum, fmtDelta, fmtAdd } from '../lib/model.js';
+import { questionsFor } from '../lib/tiers.js';
 import { STAGES, LEVELS, funnelCfg, normBench, simulate, currentRates, defaultTarget, defaultMultiplier, funnelScale, targetReport, totalSales, budgetSaving, fmtMoney, MAX_BUDGET_SAVING } from '../lib/funnel.js';
 import { FRONTEND_ITEMS, BACKEND_ITEMS, SCORE_TILES } from '../lib/dashboardConfig.js';
 import { StageRow, Total } from '../components/Funnel.jsx';
@@ -59,7 +60,7 @@ export default function Dashboard() {
   const cjm = diag.cjm || {}, ejm = diag.ejm || {};
   const sim = diag.sim || {};
   const base = useMemo(() => ({ cjm: cjm.ans || {}, ejm: ejm.ans || {} }), [cjm.ans, ejm.ans]);
-  const Q = useMemo(() => ({ cjm: getQuestions('cjm', cjm.ind), ejm: getQuestions('ejm', ejm.ind) }), [cjm.ind, ejm.ind]);
+  const Q = useMemo(() => ({ cjm: questionsFor(diag, 'cjm'), ejm: questionsFor(diag, 'ejm') }), [cjm.ind, ejm.ind, diag.tier]); // eslint-disable-line react-hooks/exhaustive-deps
   const eff = useMemo(() => ({ cjm: effAns(base.cjm, sim.cjm), ejm: effAns(base.ejm, sim.ejm) }), [base, sim.cjm, sim.ejm]);
   const cfg = useMemo(() => funnelCfg(diag.funnel), [diag.funnel]);
   const bench = useMemo(() => normBench(benchAll[cjm.ind || 'universal'] || benchAll.universal), [benchAll, cjm.ind]);
@@ -160,7 +161,9 @@ export default function Dashboard() {
   // Dinamika OFF: ikkala voronka bir xil kattalikda, sharikchalar yo'q
   const scale = motion ? funnelScale(totalSales(F.now), T.total, !!target.confirmed) : { cur: 1, tgt: 1 };
   // «Taklif etilayotgan tizim»: oylik yoki butun erishish davri bo'yicha jami (sonlar × oylar soni). O'tish foizlari o'zgarmaydi.
-  const periodK = sumMode === 'period' && T.months > 1 ? T.months : 1;
+  // O'quvchilar darajasi bo'yicha maqsad (profildan): «N oyda jami» ma'nosiz — faqat oylik ko'rinish
+  const levelGoal = !!target.students;
+  const periodK = sumMode === 'period' && T.months > 1 && !levelGoal ? T.months : 1;
   const scaleVals = v => (periodK === 1 ? v : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, (Number(x) || 0) * periodK])));
   const tVals = useMemo(() => scaleVals(T.values), [T, periodK]); // eslint-disable-line react-hooks/exhaustive-deps
   const tBase = useMemo(() => scaleVals(cfg.vals), [cfg, periodK]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -173,7 +176,8 @@ export default function Dashboard() {
   const company = (cjm.profile?.name || ejm.profile?.name || diag.name).trim();
   const date = cjm.profile?.date || ejm.profile?.date || '';
   const levelLabel = LEVELS.find(l => l.key === T.level)?.label || '';
-  const targetNote = !target.confirmed ? `Maqsad kiritilmagan — barcha mezonlar joriy qilinsa ≈ ×${String(target.mult).replace('.', ',')} o‘sish`
+  const targetNote = target.students ? `${T.months} oyda o‘rtacha ${fmtNum(target.students.to)} ta o‘quvchi (hozir ${fmtNum(target.students.from)}, +${fmtNum(Math.max(0, target.students.to - target.students.from))})`
+    : !target.confirmed ? `Maqsad kiritilmagan — barcha mezonlar joriy qilinsa ≈ ×${String(target.mult).replace('.', ',')} o‘sish`
     : (target.mode === 'manual' ? 'Maqsad qo‘lda kiritilgan' : `Maqsad avtomatik hisoblangan (${levelLabel} daraja)`) + (T.goalType === 'total' ? ` · ${T.months} oyda jami ${fmtNum(T.periodTotal)} (oyiga ${fmtNum(T.total)})` : ` · ${T.months} oyda`);
 
   return (
@@ -184,10 +188,8 @@ export default function Dashboard() {
           <div className="dh-sub">{company}{date ? ' — ' + date : ''}</div>
         </div>
         <div className="dhead-a no-print">
-          {fullEdit && <button className="dbtn amber" onClick={() => setEditFunnel(true)}>✏️ Voronka raqamlari</button>}
-          {fullEdit && <button className="dbtn green" onClick={() => setEditTarget(true)}>🎯 Maqsad</button>}
           {!share && <Link className="dbtn violet" to="bottleneck">🚧 Bottleneck</Link>}
-          <button className="dbtn" onClick={() => window.print()}>🖨️ Chop etish</button>
+          {!share && <Link className="dbtn green" to="reja">💡 Yechim</Link>}
         </div>
       </div>
 
@@ -224,7 +226,7 @@ export default function Dashboard() {
 
           <div className={'board' + (target.confirmed ? ' has-target' : ' no-target') + (motion ? ' motion' : ' still')}
             style={{ '--kc': scale.cur, '--kt': scale.tgt, gridTemplateColumns: `minmax(0, ${scale.cur}fr) var(--mid) minmax(0, ${scale.tgt}fr)` }}>
-            <div className="fhead cur">
+            <div className={'fhead cur' + (fullEdit ? ' fh-click' : '')} onClick={fullEdit ? () => setEditFunnel(true) : undefined} title={fullEdit ? 'Voronka raqamlarini o‘zgartirish' : undefined}>
               <div className="fh-title">{nChanged ? 'HOZIRGI HOLAT + O‘ZGARISHLAR' : 'HOZIRGI HOLAT'}</div>
               <div className="fh-sub">{nChanged ? 'Simulyatsiya natijasi (amaldagiga nisbatan)' : 'Amaldagi natija'}</div>
             </div>
@@ -235,11 +237,11 @@ export default function Dashboard() {
               {overall !== null && overall0 !== null && Math.abs(overall - overall0) >= 0.05 &&
                 <div className={'tl-delta ' + (overall > overall0 ? 'up' : 'down')}>{overall > overall0 ? '▲ +' : '▼ −'}{Math.abs(overall - overall0).toFixed(1).replace('.', ',')} p.</div>}
             </div>
-            <div className="fhead tgt">
-              <div className="fh-title">TAKLIF ETILAYOTGAN TIZIM</div>
-              <div className="fh-sub">{targetNote} {fullEdit && <button className="fh-link no-print" onClick={() => setEditTarget(true)}>🎯 o‘zgartirish</button>}</div>
-              {T.months > 1 && (
-                <div className="fh-seg no-print" role="group" aria-label="Ko‘rsatish davri">
+            <div className={'fhead tgt' + (fullEdit ? ' fh-click' : '')} onClick={fullEdit ? () => setEditTarget(true) : undefined} title={fullEdit ? 'Maqsadni o‘zgartirish' : undefined}>
+              <div className="fh-title">MAQSAD</div>
+              <div className="fh-sub">{targetNote}</div>
+              {T.months > 1 && !levelGoal && (
+                <div className="fh-seg no-print" role="group" aria-label="Ko‘rsatish davri" onClick={e => e.stopPropagation()}>
                   <button className={periodK === 1 ? 'on' : ''} onClick={() => setSumMode('month')}>Oyiga</button>
                   <button className={periodK > 1 ? 'on' : ''} onClick={() => setSumMode('period')}>{T.months} oyda jami</button>
                 </div>
@@ -276,12 +278,12 @@ export default function Dashboard() {
               );
             })}
 
-            <Total tone="cur" now={totalSales(F.now)} base={nChanged ? totalSales(cfg.vals) : null} sim={nChanged > 0} />
+            <Total tone="cur" now={totalSales(F.now)} base={nChanged ? totalSales(cfg.vals) : null} sim={nChanged > 0} label={levelGoal ? 'O‘quvchilar — o‘rtacha:' : 'Jami sotuv — oyiga:'} />
             <div className="tile tl-slate">
               <div className="tl-label">Jamoa (EJM)</div>
               <div className="tl-pct">{ovE.answered ? pctTxt(ovE.pct) : '—'}</div>
             </div>
-            <Total tone="tgt" now={T.total * periodK} base={totalSales(cfg.vals) * periodK} label={periodK > 1 ? `${T.months} oyda jami sotuv:` : undefined} />
+            <Total tone="tgt" now={T.total * periodK} base={totalSales(cfg.vals) * periodK} label={periodK > 1 ? `Maqsad — ${T.months} oyda jami:` : levelGoal ? `Maqsad — ${T.months} oyda o‘rtacha:` : 'Maqsad — oyiga:'} />
           </div>
 
           <div className="dpanel">

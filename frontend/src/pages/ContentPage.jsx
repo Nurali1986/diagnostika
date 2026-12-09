@@ -2,7 +2,9 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { useDiag } from './DiagLayout.jsx';
-import { getQuestions, scoreOf } from '../lib/model.js';
+import { scoreOf } from '../lib/model.js';
+import { questionsFor } from '../lib/tiers.js';
+
 import {
   GOALS, CTYPES, VTYPES, FORMATS, STATUSES, DONE, STATUS_COLOR, IDEA_STATUSES, DEFAULT_PLAN,
   monthKey, monthName, shiftMonth, weekday, fmtDate, nextDay, inMonth, strategy, pipeline, countBy,
@@ -165,10 +167,10 @@ export default function ContentPage() {
 
   // Har bir maqsadga mos CJM blokining joriy bali (kontentni qayerga yo'naltirishni ko'rsatadi)
   const scores = useMemo(() => {
-    const st = diag.cjm || {}, qs = getQuestions('cjm', st.ind), out = {};
+    const st = diag.cjm || {}, qs = questionsFor(diag, 'cjm'), out = {};
     GOALS.forEach(g => { const s = scoreOf(qs.filter(q => q.block.id === g.block), st.ans || {}); if (s.answered) out[g.key] = s.pct; });
     return out;
-  }, [diag.cjm]);
+  }, [diag.cjm, diag.tier]); // eslint-disable-line react-hooks/exhaustive-deps
   const plans = ((diag.mkt || {}).content || {}).plan || {};
   const setPlan = (goal, v) => {
     const cur = goal === null ? { ...v } : { ...(plans[month] || {}), [goal]: Math.max(0, Math.round(Number(v)) || 0) };

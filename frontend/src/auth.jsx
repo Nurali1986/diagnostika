@@ -8,10 +8,10 @@ import Logo from './components/Logo.jsx';
 const AuthCtx = createContext(null);
 export const useAuth = () => useContext(AuthCtx);
 
-export const ROLE_NAME = { admin: 'Platforma admini', rahbar: 'Rahbar', yordamchi: 'Rahbar yordamchisi', pm: 'Project manager', pm_yordamchi: 'PM yordamchisi', shogird: 'Shogird', xodim: 'Xodim (rolsiz)' };
+export const ROLE_NAME = { ega: 'Biznes egasi', admin: 'Platforma admini', rahbar: 'Rahbar', yordamchi: 'Rahbar yordamchisi', pm: 'Project manager', pm_yordamchi: 'PM yordamchisi', shogird: 'Shogird', xodim: 'Xodim (rolsiz)' };
 // Barcha bizneslarni ko'radigan rollar; qolganlari faqat o'ziga biriktirilganlarini ko'radi
 export const SEES_ALL = ['admin', 'rahbar', 'yordamchi'];
-export const MEMBER_NAME = { pm: 'Project manager', pm_yordamchi: 'PM yordamchisi', shogird: 'Shogird', kuzatuvchi: 'Kuzatuvchi (faqat ko‘rish)' };
+export const MEMBER_NAME = { pm: 'Project manager', pm_yordamchi: 'PM yordamchisi', shogird: 'Shogird', kuzatuvchi: 'Kuzatuvchi (faqat ko‘rish)', egasi: 'Biznes egasi' };
 
 // Admin kiritgan savol o'zgarishlari sahifa ochilganda bir marta qo'llanadi
 let overridesApplied = false;
@@ -29,7 +29,7 @@ function Shell({ children }) {
 }
 const Err = ({ children }) => (children ? <div className="note" style={{ borderColor: 'var(--red)', background: 'var(--red-l)', color: '#8A1422' }}>{children}</div> : null);
 
-function LoginForm({ setup, onDone }) {
+function LoginForm({ setup, onDone, alt }) {
   const [f, setF] = useState({ login: '', name: '', password: '', password2: '' });
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
@@ -46,14 +46,52 @@ function LoginForm({ setup, onDone }) {
       <form className="card pad" onSubmit={submit}>
         <h2 style={{ marginBottom: 6 }}>{setup ? 'Platformani sozlash' : 'Tizimga kirish'}</h2>
         <p style={{ color: 'var(--muted)', fontSize: 13.5, marginBottom: 16 }}>
-          {setup ? 'Birinchi hisob — platforma admini. Keyin shu hisob orqali rahbar va xodimlar uchun login yaratasiz.' : 'Login va parolni platforma admini beradi.'}
+          {setup ? 'Birinchi hisob — platforma admini. Keyin shu hisob orqali rahbar va xodimlar uchun login yaratasiz.' : 'Telefon raqamingiz (yoki login) va parolingizni kiriting.'}
         </p>
-        <div className="fld"><label>Login</label><input value={f.login} onChange={set('login')} autoFocus autoComplete="username" /></div>
+        <div className="fld"><label>{setup ? 'Login' : 'Telefon raqami yoki login'}</label><input value={f.login} onChange={set('login')} autoFocus autoComplete="username" /></div>
         {setup && <div className="fld"><label>Ism-familiya</label><input value={f.name} onChange={set('name')} autoComplete="name" /></div>}
         <div className="fld"><label>Parol{setup ? ' (kamida 8 belgi)' : ''}</label><input type="password" value={f.password} onChange={set('password')} autoComplete={setup ? 'new-password' : 'current-password'} /></div>
         {setup && <div className="fld"><label>Parolni takrorlang</label><input type="password" value={f.password2} onChange={set('password2')} autoComplete="new-password" /></div>}
         <Err>{err}</Err>
         <button className="btn" disabled={busy} style={{ marginTop: 6, width: '100%' }}>{setup ? 'Admin hisobini yaratish' : 'Kirish'}</button>
+        {alt}
+      </form>
+    </Shell>
+  );
+}
+
+/* Kirish va ro'yxatdan o'tish (biznes egalari o'zi ro'yxatdan o'tadi) */
+function OwnerEntry() {
+  const [mode, setMode] = useState(() => (window.location.hash === '#royxat' ? 'reg' : 'login'));
+  if (mode === 'login') return <LoginForm onDone={() => window.location.reload()} alt={<p className="auth-alt">Hisobingiz yo‘qmi? <button type="button" onClick={() => setMode('reg')}>Ro‘yxatdan o‘ting — ekspress diagnostika bepul</button></p>} />;
+  return <RegisterForm onLogin={() => setMode('login')} />;
+}
+
+function RegisterForm({ onLogin }) {
+  const [f, setF] = useState({ name: '', phone: '+998 ', business: '', password: '', password2: '' });
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+  const set = k => e => setF({ ...f, [k]: e.target.value });
+  async function submit(e) {
+    e.preventDefault();
+    if (f.password !== f.password2) { setErr('Parollar bir xil emas.'); return; }
+    setBusy(true); setErr('');
+    try { const r = await api.register({ name: f.name, phone: f.phone, business: f.business, password: f.password }); window.location.href = `/d/${r.firstDiag}/profil`; }
+    catch (e2) { setErr(e2.message); setBusy(false); }
+  }
+  return (
+    <Shell>
+      <form className="card pad" onSubmit={submit}>
+        <h2 style={{ marginBottom: 6 }}>Biznesingizni diagnostika qiling</h2>
+        <p style={{ color: 'var(--muted)', fontSize: 13.5, marginBottom: 16 }}>Ro‘yxatdan o‘ting va 35 ta eng muhim savolga javob berib, biznesingiz holatini bepul bilib oling: qayerda mijoz yo‘qotayotganingiz va nima qilish kerakligi.</p>
+        <div className="fld"><label>Ismingiz</label><input value={f.name} onChange={set('name')} autoFocus autoComplete="name" /></div>
+        <div className="fld"><label>Telefon raqamingiz</label><input value={f.phone} onChange={set('phone')} inputMode="tel" autoComplete="tel" placeholder="+998 90 123 45 67" /></div>
+        <div className="fld"><label>Biznesingiz nomi</label><input value={f.business} onChange={set('business')} placeholder="Masalan: Alfa o‘quv markazi" /></div>
+        <div className="fld"><label>Parol (kamida 8 belgi)</label><input type="password" value={f.password} onChange={set('password')} autoComplete="new-password" /></div>
+        <div className="fld"><label>Parolni takrorlang</label><input type="password" value={f.password2} onChange={set('password2')} autoComplete="new-password" /></div>
+        <Err>{err}</Err>
+        <button className="btn" disabled={busy} style={{ marginTop: 6, width: '100%' }}>Ro‘yxatdan o‘tish</button>
+        <p className="auth-alt">Hisobingiz bormi? <button type="button" onClick={onLogin}>Kirish</button></p>
       </form>
     </Shell>
   );
@@ -113,7 +151,7 @@ export function AuthGate({ children }) {
   if (st.loading) return <div className="wrap"><div className="card pad empty" style={{ marginTop: 30 }}>Yuklanmoqda…</div></div>;
   if (st.error) return <Shell><div className="card pad empty"><span className="em">⚠️</span>Serverga ulanib bo‘lmadi: {st.error}<div style={{ marginTop: 14 }}><button className="btn" onClick={load}>Qayta urinish</button></div></div></Shell>;
   // Kirgandan keyin sahifa to'liq qayta yuklanadi — savollar (admin o'zgarishlari bilan) toza holatdan quriladi
-  if (!st.user) return <LoginForm setup={st.setup} onDone={() => window.location.reload()} />;
+  if (!st.user) return st.setup ? <LoginForm setup onDone={() => window.location.reload()} /> : <OwnerEntry />;
   if (st.user.mustChange) return <Shell><PasswordForm forced onDone={() => window.location.reload()} /></Shell>;
 
   useOverridesOnce(st.overrides || []);

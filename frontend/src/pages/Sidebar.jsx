@@ -7,42 +7,45 @@ import { INDUSTRIES } from '../data/cjm.js';
    to — mavjud sahifa; soon — hali qurilmagan instrument (shablon kutilmoqda), /d/:id/i/<soon> sahifasida izoh ko'rsatiladi.
    need — kimga ko'rinishi: 'full' (profil va yo'nalishni o'zgartira oladiganlar), 'money' (pulni ko'ra oladiganlar). */
 export const MENU = [
-  { key: 'diag', icon: '🩺', title: 'Diagnostika', items: [
+  // flat — sarlavhasiz alohida bandlar; fixed — doim ochiq (yig'ilmaydigan) bo'lim
+  { key: 'top', flat: true, items: [
     { to: '', end: true, icon: '📊', label: 'Dashboard' },
-    { to: 'bottleneck', icon: '🚧', label: 'Bottleneck' },
-    { to: 'profil', icon: '🏢', label: 'Kompaniya profili', need: 'full' },
-    { to: 'yonalish', icon: '🧩', label: 'Yo‘nalish', need: 'full' },
+  ] },
+  { key: 'diag', flat: true, icon: '🩺', title: 'Diagnostika', items: [
+    { to: 'profil', also: ['yonalish'], icon: '🏢', label: 'Kompaniya profili', need: 'full' },
     { to: 'cjm', icon: '🧭', label: 'CJM diagnostika', prog: 'cjm' },
     { to: 'ejm', icon: '👥', label: 'EJM diagnostika', prog: 'ejm' },
     { to: 'muammolar', icon: '🔍', label: 'Muammolar' },
+    { to: 'bottleneck', icon: '🚧', label: 'Bottleneck' },
   ] },
-  { key: 'yechim', icon: '💡', title: 'Yechim', items: [
-    { to: 'reja', icon: '🗓️', label: '30 / 60 / 90 kunlik reja' },
-    { to: 'taklif', icon: '🧾', label: 'Tijorat taklifi', need: 'money' },
+  { key: 'yechim', flat: true, icon: '💡', title: 'Yechim', items: [
+    { to: 'reja', icon: '🗓️', label: 'Yechim' },
+    { to: 'taklif', icon: '🧾', label: 'Tijorat taklifi', need: 'staffMoney' },
+    { to: 'konsultatsiya', icon: '📞', label: 'Konsultatsiyaga yozilish', need: 'owner' },
   ] },
-  { key: 'boshqaruv', icon: '🎛️', title: 'Boshqaruv', items: [
+  { key: 'boshqaruv', staff: true, icon: '🎛️', title: 'Boshqaruv', items: [
     { to: 'ishlar', icon: '📋', label: 'Loyiha boshqaruvi' },
     { to: 'ssp', icon: '📅', label: 'SSP jadval' },
-    { to: 'jamoa', icon: '👥', label: 'Jamoa' },
+    { to: 'jamoa', icon: '👥', label: 'Jamoa', need: 'team' },
     { to: 'progress', icon: '📈', label: 'Progress' },
-    { to: 'pullar', icon: '💰', label: 'Pullar' },
+    { to: 'pullar', icon: '💰', label: 'Pullar', need: 'team' },
   ] },
-  { key: 'moliya', icon: '🏦', title: 'Moliya', items: [
+  { key: 'moliya', staff: true, icon: '🏦', title: 'Moliya', items: [
     { to: 'tannarx', icon: '🧮', label: 'Tannarx' },
     { soon: 'moliyaviy-reja', icon: '📑', label: 'Moliyaviy reja' },
     { to: 'moliya-model', icon: '📐', label: 'Moliyaviy model' },
     { soon: 'cash-flow', icon: '💵', label: 'Cash flow' },
     { soon: 'pnl', icon: '📊', label: 'P&L' },
   ] },
-  { key: 'marketing', icon: '📣', title: 'Marketing', items: [
+  { key: 'marketing', staff: true, icon: '📣', title: 'Marketing', items: [
     { to: 'marketing-reja', icon: '🎯', label: 'Marketing strategik reja' },
     { to: 'kontent', icon: '🗓️', label: 'Kontent reja' },
   ] },
-  { key: 'sotuv', icon: '💼', title: 'Sotuv', items: [
+  { key: 'sotuv', staff: true, icon: '💼', title: 'Sotuv', items: [
     { soon: 'crm', icon: '🗃️', label: 'CRM' },
     { soon: 'skriptlar', icon: '💬', label: 'Skriptlar' },
   ] },
-  { key: 'hr', icon: '🧑‍🤝‍🧑', title: 'HR', items: [
+  { key: 'hr', staff: true, icon: '🧑‍🤝‍🧑', title: 'HR', items: [
     { soon: 'org-model', icon: '🏛️', label: 'ORG model' },
     { soon: 'xodimlar-bazasi', icon: '📇', label: 'Xodimlar bazasi' },
     { soon: 'motivatsiya', icon: '🏆', label: 'Motivatsiya tizimi' },
@@ -52,13 +55,19 @@ export const MENU = [
     { soon: 'on-boarding', icon: '🚀', label: 'On-boarding' },
     { soon: 'off-boarding', icon: '👋', label: 'Off-boarding' },
   ] },
-  { key: 'product', icon: '📦', title: 'Product', items: [
+  { key: 'product', staff: true, icon: '📦', title: 'Product', items: [
     { soon: 'product', icon: '🧪', label: 'Mahsulot instrumentlari' },
+  ] },
+  { key: 'bottom', flat: true, items: [
+    { to: 'tarif', icon: '💎', label: 'Tariflar', need: 'tier' },
   ] },
 ];
 export const findSoon = key => { for (const g of MENU) { const it = g.items.find(i => i.soon === key); if (it) return { group: g, item: it }; } return null; };
 
-const visible = (it, d) => !it.need || (it.need === 'full' ? d.fullEdit : d.access.money);
+const OWNER = d => d.access.role === 'egasi';
+const visible = (it, d) => !it.need || (it.need === 'full' ? d.fullEdit : it.need === 'money' ? d.access.money
+  : it.need === 'staffMoney' ? d.access.money && !OWNER(d) : it.need === 'owner' ? OWNER(d)
+  : it.need === 'team' ? !OWNER(d) : it.need === 'tier' ? (d.diag.tier != null || d.access.team === 'all') : true);
 const load = (k, def) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch { return def; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* yo'q */ } };
 
@@ -69,7 +78,8 @@ export default function Sidebar({ prog, shown, mobOpen, onNavigate }) {
   const [open, setOpen] = useState(() => load('sbarOpen', { diag: true, yechim: true, boshqaruv: true }));
   const base = `/d/${id}`;
   const rest = pathname.slice(base.length).replace(/^\//, '');
-  const isActive = it => (it.soon ? rest === `i/${it.soon}` : it.end ? rest === '' : rest === it.to || rest.startsWith(it.to + '/'));
+  const hit = to => rest === to || rest.startsWith(to + '/');
+  const isActive = it => (it.soon ? rest === `i/${it.soon}` : it.end ? rest === '' : hit(it.to) || (it.also || []).some(hit));
   const activeGroup = MENU.find(g => g.items.some(isActive))?.key;
 
   // Joriy sahifa joylashgan bo'lim doim ochiq turadi
@@ -82,25 +92,27 @@ export default function Sidebar({ prog, shown, mobOpen, onNavigate }) {
     <aside className={'sbar no-print' + (shown ? '' : ' closed') + (mobOpen ? ' mob' : '')} aria-label="Bo‘limlar">
       <nav>
         {MENU.map(g => {
+          // Biznes egasiga (mijozga) hozircha faqat Diagnostika va Yechim bo'limlari ko'rinadi
+          if (g.staff && OWNER(d)) return null;
           const items = g.items.filter(it => visible(it, d));
           if (!items.length) return null;
-          const on = !!open[g.key], soonAll = items.every(it => it.soon);
+          const on = g.fixed || !!open[g.key], soonAll = items.every(it => it.soon);
+          const links = items.map(it => (
+            <NavLink key={it.to ?? it.soon} to={it.soon ? `${base}/i/${it.soon}` : it.to ? `${base}/${it.to}` : base} end={!!it.end} onClick={onNavigate}
+              className={() => 'sb-a' + (isActive(it) ? ' on' : '') + (it.soon ? ' soon' : '')} title={it.label + (it.soon ? ' — tez orada' : '')}>
+              <span className="sb-i">{it.icon}</span><span className="sb-t">{it.label}</span>
+              {it.prog && <small>{prog(it.prog)}</small>}
+            </NavLink>
+          ));
+          if (g.flat) return <div className={'sb-g sb-flat sb-' + g.key} key={g.key}><div className="sb-l">{links}</div></div>;
           return (
             <div className={'sb-g' + (g.key === activeGroup ? ' cur' : '')} key={g.key}>
-              <button className="sb-h" onClick={() => setOpen(o => ({ ...o, [g.key]: !o[g.key] }))} aria-expanded={on} title={g.title}>
-                <span className="sb-i">{g.icon}</span><b>{g.title}</b>{soonAll && <em>tez orada</em>}<i className={on ? 'up' : ''}>▾</i>
-              </button>
-              {on && (
-                <div className="sb-l">
-                  {items.map(it => (
-                    <NavLink key={it.to ?? it.soon} to={it.soon ? `${base}/i/${it.soon}` : it.to ? `${base}/${it.to}` : base} end={!!it.end} onClick={onNavigate}
-                      className={() => 'sb-a' + (isActive(it) ? ' on' : '') + (it.soon ? ' soon' : '')} title={it.label + (it.soon ? ' — tez orada' : '')}>
-                      <span className="sb-i">{it.icon}</span><span className="sb-t">{it.label}</span>
-                      {it.prog && <small>{prog(it.prog)}</small>}
-                    </NavLink>
-                  ))}
-                </div>
-              )}
+              {g.fixed
+                ? <div className="sb-h fixed" title={g.title}><span className="sb-i">{g.icon}</span><b>{g.title}</b></div>
+                : <button className="sb-h" onClick={() => setOpen(o => ({ ...o, [g.key]: !o[g.key] }))} aria-expanded={on} title={g.title}>
+                  <span className="sb-i">{g.icon}</span><b>{g.title}</b>{soonAll && <em>tez orada</em>}<i className={on ? 'up' : ''}>▾</i>
+                </button>}
+              {on && <div className="sb-l">{links}</div>}
             </div>
           );
         })}

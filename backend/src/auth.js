@@ -51,8 +51,9 @@ export function loginFailed(key) {
 export const loginOk = key => tries.delete(key);
 
 /* ---------- Huquqlar ---------- */
-export const ROLES = ['admin', 'rahbar', 'yordamchi', 'pm', 'pm_yordamchi', 'shogird', 'xodim'];
-export const MEMBER_ROLES = ['pm', 'pm_yordamchi', 'shogird', 'kuzatuvchi'];
+export const ROLES = ['admin', 'rahbar', 'yordamchi', 'pm', 'pm_yordamchi', 'shogird', 'xodim', 'ega'];
+export const MEMBER_ROLES = ['pm', 'pm_yordamchi', 'shogird', 'kuzatuvchi', 'egasi'];
+export const TIERS = ['free', 'standart', 'toliq', 'premium'];
 // Rahbar yordamchiga bera oladigan huquqlar
 export const HELPER_PERMS = ['biz.create', 'diag.edit', 'team', 'money.view', 'money.edit', 'share'];
 
@@ -60,7 +61,7 @@ export const isFull = u => u.role === 'admin' || u.role === 'rahbar';
 export const seesAll = u => isFull(u) || u.role === 'yordamchi';
 const has = (u, p) => u.role === 'yordamchi' && Array.isArray(u.perms) && u.perms.includes(p);
 
-export const canCreateBiz = u => isFull(u) || has(u, 'biz.create');
+export const canCreateBiz = u => isFull(u) || has(u, 'biz.create') || u.role === 'ega';
 
 /* Foydalanuvchining bitta biznesdagi huquqlari. member — members jadvalidagi qator (yoki null).
    team: 'all' — istalgan rolni tayinlaydi, 'sub' — PMdan boshqasini, 'shogird' — faqat shogirdlarni.
@@ -82,6 +83,9 @@ export function accessOf(u, member) {
       a.edit = true; a.team = a.team || 'sub'; a.money = true; a.moneyEdit = true; a.share = true;
     } else if (member.role === 'pm_yordamchi') {
       a.edit = true; a.team = a.team || 'shogird';
+    } else if (member.role === 'egasi') {
+      // biznes egasi: o'z biznesini to'liq boshqaradi (diagnostika, instrumentlar, havola), konsalting ichki qismlari (jamoa, pul) yo'q
+      a.edit = true; a.share = true; a.del = true;
     } else if (member.role === 'kuzatuvchi') {
       // faqat ko'rish: a.edit, a.money va boshqalar o'zgarmaydi (yordamchi bo'lmasa — hammasi false)
     } else if (!a.edit) {

@@ -87,6 +87,7 @@ export const ICONS = {
   box: p('M3 8l9-5 9 5v8l-9 5-9-5Z') + p('M3 8l9 5 9-5M12 13v8'),
   medal: c(12, 15, 5) + p('M9 3l3 6 3-6'),
   arrowDown: p('M4 5h6a6 6 0 0 1 6 6v8') + p('M11 15l5 5 5-5'),
+  gem: p('M6 3h12l4 6-10 12L2 9Z') + p('M2 9h20') + p('M12 21 8 9l4-6 4 6Z'),
   dot: '<circle cx="12" cy="12" r="6.5" fill="currentColor" stroke="none"/>',
   starFill: '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z" fill="currentColor"/>',
 };
@@ -103,7 +104,7 @@ const E = {
   '🧲': 'magnet', '📁': 'folder', '🗂': 'folder', '🗃': 'folder', '👑': 'crown', '📄': 'file', '📝': 'file', '📑': 'file', '📜': 'file', '📞': 'phone', '📇': 'contact',
   '👁': 'eye', '🧪': 'flask', '☰': 'menu', '📐': 'triangle', '🧮': 'calculator', '↩': 'logout', '👋': 'logout', '↔': 'swap', '📸': 'camera', '🌐': 'globe', '▶': 'play', '✈': 'send',
   '📍': 'pin', '📰': 'news', '📥': 'inbox', '⏰': 'clock', '🎁': 'gift', '🗺': 'map', '🖱': 'mouse', '🎧': 'headphones', '🔻': 'funnel', '🎛': 'sliders', '🏦': 'landmark', '🏛': 'landmark',
-  '🎉': 'sparkles', '📨': 'mail', '📦': 'box', '🥇': ['medal', '#D4A017'], '🥈': ['medal', '#9CA3AF'], '🥉': ['medal', '#B4691F'], '⤵': 'arrowDown',
+  '🎉': 'sparkles', '📨': 'mail', '📦': 'box', '🥇': ['medal', '#D4A017'], '🥈': ['medal', '#9CA3AF'], '🥉': ['medal', '#B4691F'], '⤵': 'arrowDown', '💎': 'gem',
 };
 
 // Bitta emoji (variatsiya belgisi va birikmalari bilan). Jadvalda bo'lmagan belgi o'z holicha qoladi.

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDiag } from './DiagLayout.jsx';
+import { tierQuestions } from '../lib/tiers.js';
 import { getBlocks, getQuestions, scoreOf, pcolor } from '../lib/model.js';
 
 const W = 132, H = 76;
@@ -43,11 +44,11 @@ function Segment({ title, icon, sc, active, onClick, unit }) {
   );
 }
 
-function Row({ kind, title, unit, state }) {
+function Row({ kind, title, unit, state, tier }) {
   const [openId, setOpenId] = useState(null);
   const ans = state.ans || {};
   const blocks = useMemo(() => getBlocks(kind, state.ind), [kind, state.ind]);
-  const Q = useMemo(() => getQuestions(kind, state.ind), [kind, state.ind]);
+  const Q = useMemo(() => tierQuestions(kind, state.ind, tier), [kind, state.ind, tier]);
   const overall = scoreOf(Q, ans);
   const scored = blocks.map(b => ({ b, sc: scoreOf(Q.filter(q => q.block.id === b.id), ans) }));
   const worst = scored.filter(x => x.sc.answered).sort((a, c) => a.sc.pct - c.sc.pct).slice(0, 3);
@@ -107,8 +108,8 @@ export default function Bottleneck() {
           <button className="btn ghost sm" onClick={() => window.print()}>🖨 Chop etish</button>
         </div>
       </div>
-      <Row kind="cjm" title="CJM — mijoz yo‘li" unit="mijoz" state={diag.cjm || {}} />
-      <Row kind="ejm" title="EJM — xodim yo‘li" unit="xodim" state={diag.ejm || {}} />
+      <Row kind="cjm" title="CJM — mijoz yo‘li" unit="mijoz" state={diag.cjm || {}} tier={diag.tier} />
+      <Row kind="ejm" title="EJM — xodim yo‘li" unit="xodim" state={diag.ejm || {}} tier={diag.tier} />
     </div></section>
   );
 }

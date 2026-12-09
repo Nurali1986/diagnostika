@@ -72,6 +72,8 @@ export function ProblemsPage() {
 /* ---------------- 30/60/90 ---------------- */
 export function RoadmapPage() {
   const E = useEngines();
+  const { access } = useDiag();
+  const owner = access?.role === 'egasi'; // biznes egasiga — konsultatsiya, jamoaga — tijorat taklifi
   const st = useMemo(() => combinedStages(E), [E]);
   if (!st.some(a => a.length)) return <><Empty em="🗓️" title="Reja uchun ma’lumot yetarli emas" /><PrintRoot /></>;
   const print = () => printHtml(E.cjm.pHead('30 / 60 / 90 kunlik bajarish rejasi', 'CJM + EJM · har bir qator — bajarilishi shart bo‘lgan vazifa') + roadmapHtml(E) + E.cjm.pFoot());
@@ -93,7 +95,9 @@ export function RoadmapPage() {
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <Link className="btn ghost" to="../muammolar">← Muammolar</Link>
           <button className="btn ghost" onClick={print}>🖨 Rejani chop etish</button>
-          <Link className="btn" to="../taklif">Tijorat taklifi →</Link>
+          {owner || !access?.money
+            ? <Link className="btn" to="../konsultatsiya">📞 Konsultatsiyaga yozilish →</Link>
+            : <Link className="btn" to="../taklif">Tijorat taklifi →</Link>}
         </div>
       </div></section>
       <PrintRoot />

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { LEVELS, STATUS_TXT, DEFAULT_MONTHS, targetReport, fmtMoney } from '../lib/funnel.js';
+import { LEVELS, STATUS_TXT, DEFAULT_MONTHS, targetReport, fmtMoney, totalSales } from '../lib/funnel.js';
 import { fmtNum } from '../lib/model.js';
 
 const fmtP = p => (p == null ? '' : String(Math.round(p * 100) / 100));
@@ -59,6 +59,8 @@ export default function TargetModal({ cfg, bench, initial, onSave, onClose }) {
               <small className="tg-gh">{t.goalType === 'total'
                 ? <>{rep.months} oyda jami → oyiga ≈ <b>{fmtNum(rep.total)}</b> ta</>
                 : <>oyiga · {rep.months} oyda jami ≈ <b>{fmtNum(rep.periodTotal)}</b> ta</>}</small>
+              {Number(t.goal) > 0 && totalSales(cfg.vals) > 0 && rep.total <= totalSales(cfg.vals) && <small className="tg-gh" style={{ color: '#9A3412', fontWeight: 700 }}>
+                ⚠️ Bu oyiga {fmtNum(rep.total)} ta — hozirgidan ({fmtNum(totalSales(cfg.vals))} ta) kam.{t.goalType === 'total' ? ' «Oyiga sotuv»ni tanlang.' : ''}</small>}
             </div>
             <label className="tg-goal tg-months">Erishish davri, oy
               <input type="number" min="1" max="60" step="1" value={t.months}

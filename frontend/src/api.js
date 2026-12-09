@@ -22,6 +22,12 @@ async function req(method, url, body, opts = {}) {
 export const api = {
   // Kirish
   me: () => req('GET', '/auth/me', null, { quiet: true }),
+  register: b => req('POST', '/auth/register', b, { quiet: true }),
+  setTier: (id, tier) => req('PUT', `/diagnostics/${id}/tier`, { tier }),
+  tierRequest: (id, tier) => req('POST', `/diagnostics/${id}/tier-request`, { tier }),
+  sendRequest: (id, body) => req('POST', `/diagnostics/${id}/requests`, body),
+  requests: () => req('GET', '/requests'),
+  setRequestStatus: (rid, status) => req('PATCH', `/requests/${rid}`, { status }),
   setup: b => req('POST', '/auth/setup', b, { quiet: true }),
   login: b => req('POST', '/auth/login', b, { quiet: true }),
   logout: () => req('POST', '/auth/logout'),
