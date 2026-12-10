@@ -335,3 +335,4 @@
   .ld-journey,.ld-journey.six{grid-template-columns:1fr 1fr}
   .ld-g6{grid-template-columns:1fr 1fr}
 }
+.fd-ring.none i{color:var(--mu)}

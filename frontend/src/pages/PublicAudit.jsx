@@ -21,11 +21,11 @@ const pctTxt = p => String(Math.round(p)).replace('.', ',') + '%';
 const level = p => (p >= 75 ? ['Yaxshi', 'good'] : p >= 50 ? ['O‘rtacha', 'mid'] : ['Xavfli', 'bad']);
 
 function Ring({ pct, label }) {
-  const r = 34, c = 2 * Math.PI * r, [lv, cls] = level(pct);
+  const r = 34, c = 2 * Math.PI * r, empty = pct == null, [lv, cls] = empty ? ['Javob yo‘q', 'none'] : level(pct);
   return (
     <div className={'fd-ring ' + cls}>
-      <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r={r} className="bg" /><circle cx="40" cy="40" r={r} className="fg" strokeDasharray={`${c * pct / 100} ${c}`} /></svg>
-      <div><b>{pctTxt(pct)}</b><small>{label}</small><i>{lv}</i></div>
+      <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r={r} className="bg" /><circle cx="40" cy="40" r={r} className="fg" strokeDasharray={`${c * (pct || 0) / 100} ${c}`} /></svg>
+      <div><b>{empty ? '—' : pctTxt(pct)}</b><small>{label}</small><i>{lv}</i></div>
     </div>
   );
 }
@@ -97,7 +97,7 @@ export default function PublicAudit() {
         <aside className="fd-side">
           <div className="fd-card fd-score">
             <h4>Jonli natija</h4>
-            <div className="fd-rings"><Ring pct={sc.cjm.answered ? sc.cjm.pct : 0} label="CJM" /><Ring pct={sc.ejm.answered ? sc.ejm.pct : 0} label="EJM" /></div>
+            <div className="fd-rings"><Ring pct={sc.cjm.answered ? sc.cjm.pct : null} label="CJM" /><Ring pct={sc.ejm.answered ? sc.ejm.pct : null} label="EJM" /></div>
             <div className="fd-prog"><i style={{ width: (done / total * 100) + '%' }} /></div>
             <small>{done} / {total} ta savolga javob berildi</small>
             <button className="ld-btn" disabled={!done} onClick={() => setModal('result')}>Natijani ko‘rish →</button>
@@ -167,7 +167,7 @@ export default function PublicAudit() {
       {modal === 'result' && (
         <AuthModal onClose={() => setModal(null)}>
           <div className="fd-teaser">
-            <Ring pct={sc.cjm.answered ? sc.cjm.pct : 0} label="CJM" /><Ring pct={sc.ejm.answered ? sc.ejm.pct : 0} label="EJM" />
+            <Ring pct={sc.cjm.answered ? sc.cjm.pct : null} label="CJM" /><Ring pct={sc.ejm.answered ? sc.ejm.pct : null} label="EJM" />
             {left > 0 && <p>{left} ta savol javobsiz qoldi — ularni keyin platformada ham to‘ldirishingiz mumkin.</p>}
           </div>
           <RegisterForm bare onRegistered={saveTo} title="Natijangiz tayyor!"
