@@ -1,3 +1,4 @@
+import Landing from './pages/Landing.jsx';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { api } from './api.js';
 import { DATA, resetQuestions } from './lib/model.js';
@@ -29,7 +30,7 @@ function Shell({ children }) {
 }
 const Err = ({ children }) => (children ? <div className="note" style={{ borderColor: 'var(--red)', background: 'var(--red-l)', color: '#8A1422' }}>{children}</div> : null);
 
-function LoginForm({ setup, onDone, alt }) {
+function LoginForm({ setup, onDone, alt, bare }) {
   const [f, setF] = useState({ login: '', name: '', password: '', password2: '' });
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
@@ -41,8 +42,9 @@ function LoginForm({ setup, onDone, alt }) {
     try { onDone(await (setup ? api.setup({ login: f.login, name: f.name, password: f.password }) : api.login({ login: f.login, password: f.password }))); }
     catch (e2) { setErr(e2.message); setBusy(false); }
   }
+  const Box = bare ? React.Fragment : Shell;
   return (
-    <Shell>
+    <Box>
       <form className="card pad" onSubmit={submit}>
         <h2 style={{ marginBottom: 6 }}>{setup ? 'Platformani sozlash' : 'Tizimga kirish'}</h2>
         <p style={{ color: 'var(--muted)', fontSize: 13.5, marginBottom: 16 }}>
@@ -56,18 +58,53 @@ function LoginForm({ setup, onDone, alt }) {
         <button className="btn" disabled={busy} style={{ marginTop: 6, width: '100%' }}>{setup ? 'Admin hisobini yaratish' : 'Kirish'}</button>
         {alt}
       </form>
-    </Shell>
+    </Box>
   );
 }
 
 /* Kirish va ro'yxatdan o'tish (biznes egalari o'zi ro'yxatdan o'tadi) */
 function OwnerEntry() {
-  const [mode, setMode] = useState(() => (window.location.hash === '#royxat' ? 'reg' : 'login'));
-  if (mode === 'login') return <LoginForm onDone={() => window.location.reload()} alt={<p className="auth-alt">Hisobingiz yo‘qmi? <button type="button" onClick={() => setMode('reg')}>Ro‘yxatdan o‘ting — ekspress diagnostika bepul</button></p>} />;
-  return <RegisterForm onLogin={() => setMode('login')} />;
+  // Mehmon: bosh sahifa (landing). #royxat — ro'yxatdan o'tish, #kirish yoki boshqa sahifa manzili — kirish
+  const initial = () => (window.location.hash === '#royxat' ? 'reg' : window.location.hash === '#kirish' || window.location.pathname !== '/' ? 'login' : 'landing');
+  const [mode, setModeState] = useState(initial);
+  const setMode = m => { setModeState(m); const p = window.location.pathname; window.history.pushState(null, '', p !== '/' ? p : m === 'reg' ? '/#royxat' : m === 'login' ? '/#kirish' : '/'); };
+  useEffect(() => { const back = () => setModeState(initial()); window.addEventListener('popstate', back); return () => window.removeEventListener('popstate', back); }, []);
+  const onHome = window.location.pathname === '/';
+  const login = bare => <LoginForm bare={bare} onDone={() => window.location.reload()} alt={<p className="auth-alt">Hisobingiz yo‘qmi? <button type="button" onClick={() => setMode('reg')}>Ro‘yxatdan o‘ting — ekspress diagnostika bepul</button></p>} />;
+  // Boshqa sahifa manzili (masalan, /d/...) ochilganda — oddiy kirish sahifasi
+  if (!onHome) return mode === 'reg' ? <RegisterForm onLogin={() => setMode('login')} /> : login(false);
+  // Bosh sahifada kirish va ro'yxatdan o'tish — landing ustida modal oyna
+  return (
+    <>
+      <Landing onRegister={() => setMode('reg')} onLogin={() => setMode('login')} />
+      {mode !== 'landing' && (
+        <AuthModal onClose={() => setMode('landing')}>
+          {mode === 'login' ? login(true) : <RegisterForm bare onLogin={() => setMode('login')} />}
+        </AuthModal>
+      )}
+    </>
+  );
 }
 
-function RegisterForm({ onLogin }) {
+function AuthModal({ onClose, children }) {
+  useEffect(() => {
+    const esc = e => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', esc);
+    const prev = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', esc); document.body.style.overflow = prev; };
+  }, []);
+  return (
+    <div className="auth-modal" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="auth-modal-box" role="dialog" aria-modal="true">
+        <button type="button" className="auth-modal-x" onClick={onClose} aria-label="Yopish">×</button>
+        <div className="auth-modal-logo"><Logo /></div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function RegisterForm({ onLogin, bare }) {
   const [f, setF] = useState({ name: '', phone: '+998 ', business: '', password: '', password2: '' });
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
@@ -79,8 +116,9 @@ function RegisterForm({ onLogin }) {
     try { const r = await api.register({ name: f.name, phone: f.phone, business: f.business, password: f.password }); window.location.href = `/d/${r.firstDiag}/profil`; }
     catch (e2) { setErr(e2.message); setBusy(false); }
   }
+  const Box = bare ? React.Fragment : Shell;
   return (
-    <Shell>
+    <Box>
       <form className="card pad" onSubmit={submit}>
         <h2 style={{ marginBottom: 6 }}>Biznesingizni diagnostika qiling</h2>
         <p style={{ color: 'var(--muted)', fontSize: 13.5, marginBottom: 16 }}>Ro‘yxatdan o‘ting va 35 ta eng muhim savolga javob berib, biznesingiz holatini bepul bilib oling: qayerda mijoz yo‘qotayotganingiz va nima qilish kerakligi.</p>
@@ -93,7 +131,7 @@ function RegisterForm({ onLogin }) {
         <button className="btn" disabled={busy} style={{ marginTop: 6, width: '100%' }}>Ro‘yxatdan o‘tish</button>
         <p className="auth-alt">Hisobingiz bormi? <button type="button" onClick={onLogin}>Kirish</button></p>
       </form>
-    </Shell>
+    </Box>
   );
 }
 

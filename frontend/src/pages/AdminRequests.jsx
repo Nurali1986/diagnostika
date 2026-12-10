@@ -33,9 +33,11 @@ export default function AdminRequests() {
                 <tr key={r.id} className={r.status === 'done' ? 'done' : ''}>
                   <td style={{ whiteSpace: 'nowrap' }}>{fmtDate(r.created_at)}</td>
                   <td style={{ minWidth: 220 }}>{r.kind === 'consult'
-                    ? <><span className="rq-k c">📞 Konsultatsiyaga yozilish</span><div className="rq-why">Diagnostika natijalari va 30/60/90 kunlik rejani mutaxassis bilan ko‘rib chiqmoqchi</div></>
+                    ? (r.source === 'landing'
+                      ? <><span className="rq-k l">🌐 Saytdan konsultatsiya</span><div className="rq-why">Bosh sahifadagi formadan: biznesini tizimlashtirish bo‘yicha mutaxassis bilan gaplashmoqchi{r.revenue ? <> · oylik aylanma: <b>{r.revenue}</b></> : ''}</div></>
+                      : <><span className="rq-k c">📞 Konsultatsiyaga yozilish</span><div className="rq-why">Diagnostika natijalari va 30/60/90 kunlik rejani mutaxassis bilan ko‘rib chiqmoqchi</div></>)
                     : <><span className="rq-k t">💎 Tarifni o‘zgartirish</span><div className="rq-why"><b>{tierOf(r.from_tier)?.name || 'tarifsiz'}</b> → <b>{tierOf(r.tier)?.name || r.tier}</b> ({tierOf(r.tier)?.price}){tierOf(r.tier)?.consult ? ' — jonli konsultatsiya bilan' : ''}</div></>}</td>
-                  <td>{r.diag_id ? <Link to={`/d/${r.diag_id}${r.kind === 'tier' ? '/tarif' : ''}`}>{r.diag_name || '—'}</Link> : '—'}{r.kind === 'tier' && <div className="mu" style={{ fontSize: 11.5 }}>hozirgi tarif: {tierOf(r.cur_tier)?.name || 'tarifsiz'}{r.cur_tier === r.tier ? ' ✓ yoqilgan' : ''}</div>}</td>
+                  <td>{r.diag_id ? <Link to={`/d/${r.diag_id}${r.kind === 'tier' ? '/tarif' : ''}`}>{r.diag_name || '—'}</Link> : (r.business || '—')}{r.kind === 'tier' && <div className="mu" style={{ fontSize: 11.5 }}>hozirgi tarif: {tierOf(r.cur_tier)?.name || 'tarifsiz'}{r.cur_tier === r.tier ? ' ✓ yoqilgan' : ''}</div>}</td>
                   <td><b>{r.name}</b><div><a href={`tel:+${String(r.phone).replace(/\D/g, '')}`}>{fmtPhone(r.phone)}</a></div></td>
                   <td>{r.address}</td>
                   <td style={{ maxWidth: 260 }}>{r.note}</td>

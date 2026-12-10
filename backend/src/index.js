@@ -435,6 +435,24 @@ app.post('/api/diagnostics/:id/requests', withDiag('edit'), wrap(async (req, res
   }
   res.json(r);
 }));
+// Bosh sahifadagi «Konsultatsiyaga yozilish» formasi — kirishsiz. Bitta IP dan 10 daqiqada ko'pi bilan 5 ta ariza.
+const landingHits = new Map();
+app.post('/api/public/consult', wrap(async (req, res) => {
+  const now = Date.now(), ip = req.ip || '';
+  const hits = (landingHits.get(ip) || []).filter(t => now - t < 10 * 60 * 1000);
+  if (hits.length >= 5) return fail(res, 429, 'Juda ko‘p urinish. Birozdan keyin qayta yuboring yoki qo‘ng‘iroq qiling.');
+  const b = req.body || {};
+  if (b.website) return res.json({ ok: true }); // bot tuzog'i (yashirin maydon)
+  const name = str(b.name, 120) || '', phone = normPhone(b.phone), address = str(b.address, 300) || '',
+    business = str(b.business, 200) || '', revenue = str(b.revenue, 60) || '', note = str(b.note, 1000) || '';
+  if (name.length < 2) return fail(res, 400, 'Ismingizni kiriting');
+  if (!/^998\d{9}$/.test(phone)) return fail(res, 400, 'Telefon raqamini to‘liq kiriting, masalan: +998 90 123 45 67');
+  hits.push(now); landingHits.set(ip, hits);
+  if (landingHits.size > 5000) landingHits.clear();
+  await pool.query(`INSERT INTO requests (kind, name, phone, address, note, business, revenue, source) VALUES ('consult',$1,$2,$3,$4,$5,$6,'landing')`,
+    [name, phone, address, note, business, revenue]);
+  res.json({ ok: true });
+}));
 app.get('/api/requests', only('admin', 'rahbar'), wrap(async (req, res) => {
   const { rows } = await pool.query(`SELECT r.*, d.name AS diag_name, d.tier AS cur_tier FROM requests r LEFT JOIN diagnostics d ON d.id = r.diag_id ORDER BY r.status = 'done', r.created_at DESC LIMIT 500`);
   res.json(rows);
