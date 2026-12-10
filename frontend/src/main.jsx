@@ -1,6 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, Outlet, useNavigate } from 'react-router-dom';
 import './styles/legacy.css';
 import './styles/app.css';
 import { AuthGate, useAuth } from './auth.jsx';
@@ -28,9 +28,16 @@ import TarifPage from './pages/TarifPage.jsx';
 import ConsultPage from './pages/ConsultPage.jsx';
 import AdminRequests from './pages/AdminRequests.jsx';
 import PublicAudit from './pages/PublicAudit.jsx';
+import Landing from './pages/Landing.jsx';
 
 // Ichki sahifalar faqat tizimga kirgan foydalanuvchiga ochiladi
 const Private = () => <AuthGate><Outlet /></AuthGate>;
+// Bosh sahifa: biznes egasi uchun — tijorat taklifi (landing), jamoa a'zolari uchun — bizneslar ro'yxati
+const Root = () => {
+  const { user } = useAuth();
+  const nav = useNavigate();
+  return user.role === 'ega' ? <Landing user={user} onRegister={() => nav('/bizneslar')} onLogin={() => nav('/bizneslar')} /> : <Navigate to="/bizneslar" replace />;
+};
 // Rol bo'yicha cheklangan sahifalar (server ham alohida tekshiradi)
 const Only = ({ admin, children }) => { const a = useAuth(); return (admin ? a.isAdmin : a.isFull) ? children : <Navigate to="/" replace />; };
 // Biznes ichidagi sahifa: huquq bo'lmasa Dashboardga qaytaradi
@@ -47,7 +54,8 @@ createRoot(document.getElementById('root')).render(
       {/* Ochiq bepul diagnostika — ro'yxatdan o'tmasdan */}
       <Route path="/diagnostika" element={<PublicAudit />} />
       <Route element={<Private />}>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Root />} />
+        <Route path="/bizneslar" element={<Home />} />
         <Route path="/d/:id" element={<DiagLayout />}>
           <Route index element={<Dashboard />} />
           <Route path="cjm" element={<AuditSwitch kind="cjm" key="cjm" />} />

@@ -177,7 +177,7 @@ export default function PublicAudit() {
       )}
       {modal === 'login' && (
         <AuthModal onClose={() => setModal(null)}>
-          <LoginForm bare onDone={() => { window.location.href = '/'; }}
+          <LoginForm bare onDone={() => { window.location.href = '/bizneslar'; }}
             alt={<p className="auth-alt">Hisobingiz yo‘qmi? <button type="button" onClick={() => setModal('result')}>Ro‘yxatdan o‘ting</button></p>} />
         </AuthModal>
       )}

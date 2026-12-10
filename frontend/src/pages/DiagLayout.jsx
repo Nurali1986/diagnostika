@@ -146,7 +146,7 @@ export default function DiagLayout() {
     <>
       <header><div className="wrap hd"><Logo /><span style={{ flex: 1 }} /><UserMenu /></div></header>
       <div className="wrap"><div className="card pad empty" style={{ marginTop: 30 }}>
-        <span className="em">⚠️</span>{err}<div style={{ marginTop: 14 }}><Link className="btn" to="/">← Bizneslar ro‘yxati</Link></div>
+        <span className="em">⚠️</span>{err}<div style={{ marginTop: 14 }}><Link className="btn" to="/bizneslar">← Bizneslar ro‘yxati</Link></div>
       </div></div>
     </>
   );

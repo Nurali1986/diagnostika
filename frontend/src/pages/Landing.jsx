@@ -198,7 +198,7 @@ function ConsultForm() {
   );
 }
 
-export default function Landing({ onRegister, onLogin }) {
+export default function Landing({ onRegister, onLogin, user }) {
   const [faq, setFaq] = useState(0);
   const [menu, setMenu] = useState(false);
   useEffect(() => { document.title = 'Tizim Markaz — o‘quv markazingiz uchun bepul biznes diagnostika'; }, []);
@@ -219,8 +219,10 @@ export default function Landing({ onRegister, onLogin }) {
           <a href="#aloqa" onClick={go('aloqa')}>Aloqa</a>
         </nav>
         <div className="ld-nav-a">
-          <button className="ld-link" onClick={onLogin}>Kirish</button>
-          <button className="ld-btn" onClick={onRegister}>Bepul diagnostika</button>
+          {user
+            ? <a className="ld-btn" href="/bizneslar">👤 Kabinetim</a>
+            : <><button className="ld-link" onClick={onLogin}>Kirish</button>
+              <button className="ld-btn" onClick={onRegister}>Bepul diagnostika</button></>}
           <button className="ld-burger" onClick={() => setMenu(!menu)} aria-label="Menyu">☰</button>
         </div>
       </div></header>
@@ -340,7 +342,8 @@ export default function Landing({ onRegister, onLogin }) {
 
       <footer className="ld-foot"><div className="ld-wrap">
         <span>{new Date().getFullYear()} · Tizim Markaz · Biznesni tizimlashtirish markazi</span>
-        <span><button className="ld-link" onClick={onLogin}>Kirish</button> · <button className="ld-link" onClick={onRegister}>Ro‘yxatdan o‘tish</button></span>
+        {user ? <span><a className="ld-link" href="/bizneslar">Kabinetim</a></span>
+          : <span><button className="ld-link" onClick={onLogin}>Kirish</button> · <button className="ld-link" onClick={onRegister}>Ro‘yxatdan o‘tish</button></span>}
       </div></footer>
     </div>
   );

@@ -18,7 +18,7 @@ export function TopBar() {
     <header className="no-print"><div className="wrap hd">
       <Logo />
       <nav className="nav tabs">
-        <NavLink to="/" end className={tab}>🗂️ Bizneslar</NavLink>
+        <NavLink to="/bizneslar" className={tab}>🗂️ Bizneslar</NavLink>
         {isFull && <NavLink to="/admin/arizalar" className={tab}>📨 Arizalar</NavLink>}
         {isFull && <NavLink to="/admin/users" className={tab}>👤 Foydalanuvchilar</NavLink>}
         {isAdmin && <NavLink to="/admin/savollar" className={tab}>📝 Savollar</NavLink>}

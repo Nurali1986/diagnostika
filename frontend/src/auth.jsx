@@ -72,7 +72,8 @@ function OwnerEntry() {
   useEffect(() => { const back = () => setModeState(initial()); window.addEventListener('popstate', back); return () => window.removeEventListener('popstate', back); }, []);
   const navigate = useNavigate();
   const onHome = window.location.pathname === '/';
-  const login = bare => <LoginForm bare={bare} onDone={() => window.location.reload()} alt={<p className="auth-alt">Hisobingiz yo‘qmi? <button type="button" onClick={() => setMode('reg')}>Ro‘yxatdan o‘ting — ekspress diagnostika bepul</button></p>} />;
+  // Bosh sahifadan kirilganda — bizneslar ro'yxatiga; boshqa sahifa manzilida — o'sha sahifaning o'zi
+  const login = bare => <LoginForm bare={bare} onDone={() => { if (onHome) window.location.href = '/bizneslar'; else window.location.reload(); }} alt={<p className="auth-alt">Hisobingiz yo‘qmi? <button type="button" onClick={() => setMode('reg')}>Ro‘yxatdan o‘ting — ekspress diagnostika bepul</button></p>} />;
   // Boshqa sahifa manzili (masalan, /d/...) ochilganda — oddiy kirish sahifasi
   if (!onHome) return mode === 'reg' ? <RegisterForm onLogin={() => setMode('login')} /> : login(false);
   // Bosh sahifada kirish va ro'yxatdan o'tish — landing ustida modal oyna
