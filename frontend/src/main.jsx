@@ -27,6 +27,7 @@ import AuditSwitch from './pages/ExpressAudit.jsx';
 import TarifPage from './pages/TarifPage.jsx';
 import ConsultPage from './pages/ConsultPage.jsx';
 import AdminRequests from './pages/AdminRequests.jsx';
+import PublicAudit from './pages/PublicAudit.jsx';
 
 // Ichki sahifalar faqat tizimga kirgan foydalanuvchiga ochiladi
 const Private = () => <AuthGate><Outlet /></AuthGate>;
@@ -43,6 +44,8 @@ createRoot(document.getElementById('root')).render(
         <Route index element={<Dashboard />} />
         <Route path="progress" element={<ProgressPage />} />
       </Route>
+      {/* Ochiq bepul diagnostika — ro'yxatdan o'tmasdan */}
+      <Route path="/diagnostika" element={<PublicAudit />} />
       <Route element={<Private />}>
         <Route path="/" element={<Home />} />
         <Route path="/d/:id" element={<DiagLayout />}>

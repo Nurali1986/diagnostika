@@ -799,6 +799,8 @@ app.get('/api/share/:token', wrap(async (req, res) => {
 
 /* ---------- Savollar muharriri ---------- */
 const overridesList = async () => (await pool.query('SELECT id, kind, op, loc, data FROM q_overrides ORDER BY id')).rows;
+// Ochiq (kirishsiz) bepul diagnostika sahifasi uchun — admin kiritgan savol o'zgarishlari
+app.get('/api/public/overrides', wrap(async (req, res) => res.json(await overridesList())));
 app.get('/api/overrides', ready, wrap(async (req, res) => res.json(await overridesList())));
 
 const SUB_TEXT = ['s', 'rc', 'im', 'so', 'dl', 'kpi', 'ow', 'srv'];

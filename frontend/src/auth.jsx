@@ -5,6 +5,7 @@ import { DATA, resetQuestions } from './lib/model.js';
 import { applyOverrides, applyServicePrices } from './lib/overrides.js';
 import { setStageRegistry } from './lib/funnel.js';
 import Logo from './components/Logo.jsx';
+import { useNavigate } from 'react-router-dom';
 
 const AuthCtx = createContext(null);
 export const useAuth = () => useContext(AuthCtx);
@@ -30,7 +31,7 @@ function Shell({ children }) {
 }
 const Err = ({ children }) => (children ? <div className="note" style={{ borderColor: 'var(--red)', background: 'var(--red-l)', color: '#8A1422' }}>{children}</div> : null);
 
-function LoginForm({ setup, onDone, alt, bare }) {
+export function LoginForm({ setup, onDone, alt, bare }) {
   const [f, setF] = useState({ login: '', name: '', password: '', password2: '' });
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
@@ -69,6 +70,7 @@ function OwnerEntry() {
   const [mode, setModeState] = useState(initial);
   const setMode = m => { setModeState(m); const p = window.location.pathname; window.history.pushState(null, '', p !== '/' ? p : m === 'reg' ? '/#royxat' : m === 'login' ? '/#kirish' : '/'); };
   useEffect(() => { const back = () => setModeState(initial()); window.addEventListener('popstate', back); return () => window.removeEventListener('popstate', back); }, []);
+  const navigate = useNavigate();
   const onHome = window.location.pathname === '/';
   const login = bare => <LoginForm bare={bare} onDone={() => window.location.reload()} alt={<p className="auth-alt">Hisobingiz yo‘qmi? <button type="button" onClick={() => setMode('reg')}>Ro‘yxatdan o‘ting — ekspress diagnostika bepul</button></p>} />;
   // Boshqa sahifa manzili (masalan, /d/...) ochilganda — oddiy kirish sahifasi
@@ -76,7 +78,7 @@ function OwnerEntry() {
   // Bosh sahifada kirish va ro'yxatdan o'tish — landing ustida modal oyna
   return (
     <>
-      <Landing onRegister={() => setMode('reg')} onLogin={() => setMode('login')} />
+      <Landing onRegister={() => navigate('/diagnostika')} onLogin={() => setMode('login')} />
       {mode !== 'landing' && (
         <AuthModal onClose={() => setMode('landing')}>
           {mode === 'login' ? login(true) : <RegisterForm bare onLogin={() => setMode('login')} />}
@@ -86,7 +88,7 @@ function OwnerEntry() {
   );
 }
 
-function AuthModal({ onClose, children }) {
+export function AuthModal({ onClose, children }) {
   useEffect(() => {
     const esc = e => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', esc);
@@ -104,7 +106,7 @@ function AuthModal({ onClose, children }) {
   );
 }
 
-function RegisterForm({ onLogin, bare }) {
+export function RegisterForm({ onLogin, bare, onRegistered, title, lead, submitLabel }) {
   const [f, setF] = useState({ name: '', phone: '+998 ', business: '', password: '', password2: '' });
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
@@ -113,23 +115,26 @@ function RegisterForm({ onLogin, bare }) {
     e.preventDefault();
     if (f.password !== f.password2) { setErr('Parollar bir xil emas.'); return; }
     setBusy(true); setErr('');
-    try { const r = await api.register({ name: f.name, phone: f.phone, business: f.business, password: f.password }); window.location.href = `/d/${r.firstDiag}/profil`; }
+    try {
+      const r = await api.register({ name: f.name, phone: f.phone, business: f.business, password: f.password });
+      if (onRegistered) await onRegistered(r); else window.location.href = `/d/${r.firstDiag}/profil`;
+    }
     catch (e2) { setErr(e2.message); setBusy(false); }
   }
   const Box = bare ? React.Fragment : Shell;
   return (
     <Box>
       <form className="card pad" onSubmit={submit}>
-        <h2 style={{ marginBottom: 6 }}>Biznesingizni diagnostika qiling</h2>
-        <p style={{ color: 'var(--muted)', fontSize: 13.5, marginBottom: 16 }}>Ro‘yxatdan o‘ting va 35 ta eng muhim savolga javob berib, biznesingiz holatini bepul bilib oling: qayerda mijoz yo‘qotayotganingiz va nima qilish kerakligi.</p>
+        <h2 style={{ marginBottom: 6 }}>{title || 'Biznesingizni diagnostika qiling'}</h2>
+        <p style={{ color: 'var(--muted)', fontSize: 13.5, marginBottom: 16 }}>{lead || 'Ro‘yxatdan o‘ting va 35 ta eng muhim savolga javob berib, biznesingiz holatini bepul bilib oling: qayerda mijoz yo‘qotayotganingiz va nima qilish kerakligi.'}</p>
         <div className="fld"><label>Ismingiz</label><input value={f.name} onChange={set('name')} autoFocus autoComplete="name" /></div>
         <div className="fld"><label>Telefon raqamingiz</label><input value={f.phone} onChange={set('phone')} inputMode="tel" autoComplete="tel" placeholder="+998 90 123 45 67" /></div>
         <div className="fld"><label>Biznesingiz nomi</label><input value={f.business} onChange={set('business')} placeholder="Masalan: Alfa o‘quv markazi" /></div>
         <div className="fld"><label>Parol (kamida 8 belgi)</label><input type="password" value={f.password} onChange={set('password')} autoComplete="new-password" /></div>
         <div className="fld"><label>Parolni takrorlang</label><input type="password" value={f.password2} onChange={set('password2')} autoComplete="new-password" /></div>
         <Err>{err}</Err>
-        <button className="btn" disabled={busy} style={{ marginTop: 6, width: '100%' }}>Ro‘yxatdan o‘tish</button>
-        <p className="auth-alt">Hisobingiz bormi? <button type="button" onClick={onLogin}>Kirish</button></p>
+        <button className="btn" disabled={busy} style={{ marginTop: 6, width: '100%' }}>{submitLabel || 'Ro‘yxatdan o‘tish'}</button>
+        {onLogin && <p className="auth-alt">Hisobingiz bormi? <button type="button" onClick={onLogin}>Kirish</button></p>}
       </form>
     </Box>
   );

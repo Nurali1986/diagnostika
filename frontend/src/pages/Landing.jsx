@@ -34,9 +34,9 @@ const FEATURES = [
 ];
 
 const STEPS = [
-  ['1', 'Ro‘yxatdan o‘ting', 'Ism, telefon va biznes nomi — 1 daqiqa.'],
-  ['2', 'Profil va raqamlar', 'Yo‘nalish, o‘quvchilar soni, voronka va 12 oylik maqsad — faqat belgilaysiz.'],
-  ['3', '35 ta savol', 'Eng muhim CJM va EJM savollariga «Ha / Qisman / Yo‘q» deb javob bering.'],
+  ['1', '35 ta savol', 'Ro‘yxatdan o‘tmasdan CJM va EJM savollariga «Ha / Qisman / Yo‘q» deb javob bering.'],
+  ['2', 'Natijani oching', '«Natijani ko‘rish» bosilganda 1 daqiqada ro‘yxatdan o‘tasiz — javoblar saqlanadi.'],
+  ['3', 'Profil va raqamlar', 'Yo‘nalish, o‘quvchilar soni, voronka va 12 oylik maqsad — faqat belgilaysiz.'],
   ['4', 'Natija va yechim', 'Dashboard, bottleneck, muammolar va 30/60/90 kunlik reja — darhol.'],
 ];
 
@@ -79,6 +79,88 @@ function MiniDash() {
       </div>
       <div className="ld-mini-foot"><span>🚧 Bottleneck: <b>Murojaat → Diagnostika</b></span><span className="up">+160 mln so‘m / oy</span></div>
     </div>
+  );
+}
+
+/* ---------- Tizim, CJM va EJM (Tizim Markaz metodikasi) ---------- */
+const FLOORS = [['🎯', 'Maqsad', 'Raqamli, muddatli maqsad — hamma bir yo‘nalishga qaraydi'], ['📅', 'Rejalashtirish', 'Maqsad oylik, haftalik vazifalarga bo‘linadi'],
+  ['✅', 'Standartlashtirish', 'Har bir ish bir xil sifatda bajariladigan qoida va skriptlar'], ['🔄', 'Biznes jarayon', 'Kim, qachon, nima qilishi aniq — rahbarsiz ham ishlaydi'],
+  ['🌐', 'Onlaynlashtirish', 'Jarayonlar CRM va onlayn vositalarga ko‘chadi'], ['📊', 'Raqamlashtirish', 'Har bir bosqich o‘lchanadi: konversiya, KPI, hisobotlar'],
+  ['⚙️', 'Avtomatlashtirish', 'Takroriy ishlarni tizim o‘zi bajaradi — jamoa o‘sishga ishlaydi']];
+
+const CJM = [
+  ['Tanilish', '#F04E37', ['Kanal (reklama)', 'Ma’lumot qoldirish']],
+  ['Ishonch', '#F5B800', ['Qo‘ng‘iroq', 'Tashrif (jamoaviy / 1×1)', 'Ochiq dars']],
+  ['Sotuv', '#7DC243', ['Shartnoma', 'To‘lov']],
+  ['Qayta sotuv', '#2F9BEB', ['Asosiy dars', 'Qo‘shimcha dars', 'Hakaton, musobaqalar', 'Qayta to‘lov']],
+  ['Tavsiya', '#9333EA', ['Stajirovka', 'Bitiruv marosimi', 'Ishga kirish', 'G‘amxo‘rlik']],
+];
+const EJM = [
+  ['Tanilish', 'Awareness', '#F04E37', ['Jalb qilish', 'Ishonch', 'Murojaat']],
+  ['Ishga olish', 'Recruiting', '#E11D48', ['Intervyu', 'Taklif (offer)']],
+  ['Moslashish', 'Pre-boarding', '#F5B800', ['Adaptatsiya', 'Treyning']],
+  ['Ishlash', 'On-boarding', '#F59E0B', ['Ishlash (KPI)', 'Tan olish', 'O‘sish']],
+  ['Bo‘shash', 'Exit', '#10B981', ['Ushlab qolish', 'Bo‘shatish']],
+  ['Keyin', 'Post-exit', '#14B8A6', ['Aloqa', 'Qaytish']],
+];
+const FACTORY = ['Maqsad', 'Reja', 'Standart', 'Org. struktura', 'EJM', 'KPI', 'Natija'];
+const EJM_PLUS = [['🎯', 'Aniq maqsad', 'Har bir xodim va bo‘lim uchun aniq yo‘nalish'], ['📋', 'Shaffoflik', 'Baholash mezonlari ochiq va adolatli'],
+  ['📈', 'Samaradorlik', 'KPI orqali natijalar o‘lchanadi va kuzatiladi'], ['🎓', 'Xodim rivoji', 'Kompetensiyalar rivojlanadi, malaka oshadi'],
+  ['🤝', 'Motivatsiya', 'Adolatli baho va rag‘bat motivatsiyani oshiradi'], ['🛡️', 'Barqaror natija', 'Tizim uzluksiz ishlaydi va barqaror natija beradi']];
+
+function TizimSection({ onStart }) {
+  let n = 0, m = 0;
+  return (
+    <>
+      <section className="ld-sec" id="tizim"><div className="ld-wrap ld-tizim">
+        <div>
+          <span className="ld-k">Tizim nima?</span>
+          <h2>Tizim — bu 7 qavatli uy. Poydevorsiz tom qurilmaydi.</h2>
+          <p className="ld-lead">Ko‘p rahbarlar darhol CRM, avtomatlashtirish yoki reklamadan boshlaydi — va natija bo‘lmaydi. Tizim pastdan yuqoriga quriladi: avval aniq maqsad, keyin reja va standartlar, so‘ng jarayonlar, va faqat shundan keyin onlayn, raqamli va avtomatik boshqaruv.</p>
+          <p className="ld-mu" style={{ marginTop: 14, fontSize: 15 }}>Diagnostika qaysi qavat chala qolganini ko‘rsatadi — shuning uchun reja aynan sizning biznesingiz uchun tuziladi.</p>
+        </div>
+        <div className="ld-house" aria-label="Tizimning 7 qavati">
+          <div className="ld-roof"><span>TIZIM</span></div>
+          {[...FLOORS].reverse().map(([ic, t, d], i) => (
+            <div className="ld-floor" key={t} style={{ '--i': i }}><b>{String(FLOORS.length - i).padStart(2, '0')}</b><span className="ic">{ic}</span><div><strong>{t}</strong><small>{d}</small></div></div>
+          ))}
+          <div className="ld-base" />
+        </div>
+      </div></section>
+
+      <section className="ld-sec alt" id="xarita"><div className="ld-wrap">
+        <div className="ld-hd"><span className="ld-k">Biznesning asosi bo‘lgan 2 muhim xarita</span><h2>CJM va EJM — mijoz va xodim yo‘li</h2>
+          <p>Har qanday biznes ikki yo‘ldan iborat: mijoz sizni tanishidan tavsiya qilguncha bosib o‘tadigan yo‘l va xodim sizga kelganidan ketguncha bosib o‘tadigan yo‘l. Har bir bosqichdagi uzilish — yo‘qotilgan pul.</p></div>
+        <div className="ld-g2m">
+          <div className="ld-mapc cjm"><span className="ld-ic">👥</span><div><b>CJM</b><h3>Customer Journey Map</h3><p>Mijoz sayohat xaritasi — reklamadan shartnomagacha, qayta sotuv va tavsiyagacha.</p></div></div>
+          <div className="ld-mapc ejm"><span className="ld-ic">💼</span><div><b>EJM</b><h3>Employee Journey Map</h3><p>Xodim sayohat xaritasi — topish, ishga olish, moslashish, natija va ushlab qolish.</p></div></div>
+        </div>
+
+        <h3 className="ld-maph"><span className="cjm">CJM</span> O‘quv markazida mijoz yo‘li — 5 bosqich, 15 nuqta</h3>
+        <div className="ld-journey">{CJM.map(([t, c, pts]) => (
+          <div className="ld-stage" key={t} style={{ '--c': c }}><div className="ld-stage-h">{t}</div>
+            <ol>{pts.map(p => <li key={p}><i>{++n}</i>{p}</li>)}</ol></div>
+        ))}</div>
+
+        <h3 className="ld-maph"><span className="ejm">EJM</span> Xodim yo‘li — 6 bosqich, 13 nuqta</h3>
+        <div className="ld-phases"><span style={{ gridColumn: 'span 2' }}>Ishga kirgungacha</span><span style={{ gridColumn: 'span 2' }}>Ish davrida</span><span style={{ gridColumn: 'span 2' }}>Ishdan ketganda</span></div>
+        <div className="ld-journey six">{EJM.map(([t, en, c, pts]) => (
+          <div className="ld-stage" key={t} style={{ '--c': c }}><div className="ld-stage-h">{t}<small>{en}</small></div>
+            <ol>{pts.map(p => <li key={p}><i>{++m}</i>{p}</li>)}</ol></div>
+        ))}</div>
+
+        <div className="ld-factory">
+          <div className="ld-factory-h"><b>EJM — xodimlar fabrikasi</b><span>Tasodifiy xodim emas, tizimli xodim yetishtirish modeli</span></div>
+          <div className="ld-chain">{FACTORY.map((f, i) => <React.Fragment key={f}>{i > 0 && <i>→</i>}<span className={f === 'EJM' ? 'on' : ''}>{f}</span></React.Fragment>)}</div>
+          <div className="ld-g6">{EJM_PLUS.map(([ic, t, d]) => <div key={t}><span>{ic}</span><b>{t}</b><small>{d}</small></div>)}</div>
+        </div>
+
+        <div className="ld-band" style={{ marginTop: 28 }}>
+          <div><b>Sizning CJM va EJM’ingiz qaysi bosqichda uziladi?</b> 35 ta savolga javob bering — platforma har bir bosqich bo‘yicha ball qo‘yadi va eng zaif joyni ko‘rsatadi. Ro‘yxatdan o‘tish shart emas.</div>
+          <button className="ld-btn" onClick={onStart}>Bepul tekshirish →</button>
+        </div>
+      </div></section>
+    </>
   );
 }
 
@@ -128,6 +210,8 @@ export default function Landing({ onRegister, onLogin }) {
       <header className="ld-nav"><div className="ld-wrap">
         <Logo />
         <nav className={menu ? 'open' : ''}>
+          <a href="#tizim" onClick={go('tizim')}>Tizim</a>
+          <a href="#xarita" onClick={go('xarita')}>CJM va EJM</a>
           <a href="#platforma" onClick={go('platforma')}>Platforma</a>
           <a href="#qanday" onClick={go('qanday')}>Qanday ishlaydi</a>
           <a href="#natijalar" onClick={go('natijalar')}>Natijalar</a>
@@ -150,7 +234,7 @@ export default function Landing({ onRegister, onLogin }) {
             <button className="ld-btn big" onClick={onRegister}>Bepul diagnostikadan o‘tish →</button>
             <a className="ld-btn ghost big" href="#aloqa" onClick={go('aloqa')}>Konsultatsiyaga yozilish</a>
           </div>
-          <div className="ld-trust"><span>✓ To‘lovsiz</span><span>✓ Karta talab qilinmaydi</span><span>✓ Natija darhol</span></div>
+          <div className="ld-trust"><span>✓ To‘lovsiz</span><span>✓ Ro‘yxatdan o‘tmasdan boshlang</span><span>✓ Natija darhol</span></div>
         </div>
         <MiniDash />
       </div></section>
@@ -164,6 +248,8 @@ export default function Landing({ onRegister, onLogin }) {
           <p>Muammo odatda bitta joyda emas — mijoz yo‘lida ham, jamoada ham. Uni ko‘z bilan topish qiyin, diagnostika bilan esa aniq ko‘rinadi.</p></div>
         <div className="ld-g4">{PAINS.map(([i, t, d]) => <div className="ld-card pain" key={t}><span className="ld-ic">{i}</span><h3>{t}</h3><p>{d}</p></div>)}</div>
       </div></section>
+
+      <TizimSection onStart={onRegister} />
 
       <section className="ld-sec alt" id="platforma"><div className="ld-wrap">
         <div className="ld-hd"><span className="ld-k">Platforma</span><h2>Biznesingizning «qon tahlili» — bitta ekranda</h2>

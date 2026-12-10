@@ -28,6 +28,7 @@ export const api = {
   sendRequest: (id, body) => req('POST', `/diagnostics/${id}/requests`, body),
   requests: () => req('GET', '/requests'),
   publicConsult: body => req('POST', '/public/consult', body),
+  publicOverrides: () => req('GET', '/public/overrides', undefined, { quiet: true }),
   setRequestStatus: (rid, status) => req('PATCH', `/requests/${rid}`, { status }),
   setup: b => req('POST', '/auth/setup', b, { quiet: true }),
   login: b => req('POST', '/auth/login', b, { quiet: true }),
