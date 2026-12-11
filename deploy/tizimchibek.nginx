@@ -1,6 +1,7 @@
 # tizimchibek.uz — Tizim Markaz platformasining o'zi (docker frontend: 127.0.0.1:8090).
 # «/» — portfolio (frontend/public/portfolio), /diagnostika, /bizneslar va boshqalar — platforma.
 # Serverda: /etc/nginx/sites-available/tizimchibek. SSL: certbot --nginx -d tizimchibek.uz -d www.tizimchibek.uz
+# tizimmarkaz.tizimchibek.uz SSL olingach shu domenga 301 bilan yo'naltiriladi (serverda /root/tizimchibek-ssl.sh).
 server {
     listen 80;
     listen [::]:80;
