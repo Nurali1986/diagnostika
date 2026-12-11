@@ -1,12 +1,11 @@
 # tizimchibek.uz — Tizim Markaz platformasining o'zi (docker frontend: 127.0.0.1:8090).
 # «/» — portfolio (frontend/public/portfolio), /diagnostika, /bizneslar va boshqalar — platforma.
 # Serverda: /etc/nginx/sites-available/tizimchibek. SSL: certbot --nginx -d tizimchibek.uz -d www.tizimchibek.uz
-# tizimmarkaz.tizimchibek.uz SSL olingach shu domenga 301 bilan yo'naltiriladi (serverda /root/tizimchibek-ssl.sh).
+# Quyidagisi — serverdagi haqiqiy holat (certbot SSL bilan); tizimmarkaz.tizimchibek.uz bu domenga 301.
 server {
-    listen 80;
-    listen [::]:80;
     server_name tizimchibek.uz www.tizimchibek.uz;
     client_max_body_size 20m;
+    if ($host = www.tizimchibek.uz) { return 301 https://tizimchibek.uz$request_uri; }
     location / {
         proxy_pass http://127.0.0.1:8090;
         proxy_set_header Host $host;
@@ -15,4 +14,34 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_read_timeout 120s;
     }
+
+    listen [::]:443 ssl; # managed by Certbot
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/tizimchibek.uz/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/tizimchibek.uz/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+
+
+}
+
+server {
+    if ($host = www.tizimchibek.uz) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+    if ($host = tizimchibek.uz) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+    listen 80;
+    listen [::]:80;
+    server_name tizimchibek.uz www.tizimchibek.uz;
+    return 404; # managed by Certbot
+
+
+
+
 }

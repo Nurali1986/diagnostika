@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /bizneslar
+Disallow: /d/
+Disallow: /s/
+
+Sitemap: https://tizimchibek.uz/sitemap.xml
