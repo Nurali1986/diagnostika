@@ -1,11 +1,9 @@
-import Landing from './pages/Landing.jsx';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { api } from './api.js';
 import { DATA, resetQuestions } from './lib/model.js';
 import { applyOverrides, applyServicePrices } from './lib/overrides.js';
 import { setStageRegistry } from './lib/funnel.js';
 import Logo from './components/Logo.jsx';
-import { useNavigate } from 'react-router-dom';
 
 const AuthCtx = createContext(null);
 export const useAuth = () => useContext(AuthCtx);
@@ -65,28 +63,11 @@ export function LoginForm({ setup, onDone, alt, bare }) {
 
 /* Kirish va ro'yxatdan o'tish (biznes egalari o'zi ro'yxatdan o'tadi) */
 function OwnerEntry() {
-  // Mehmon: bosh sahifa (landing). #royxat — ro'yxatdan o'tish, #kirish yoki boshqa sahifa manzili — kirish
-  const initial = () => (window.location.hash === '#royxat' ? 'reg' : window.location.hash === '#kirish' || window.location.pathname !== '/' ? 'login' : 'landing');
-  const [mode, setModeState] = useState(initial);
-  const setMode = m => { setModeState(m); const p = window.location.pathname; window.history.pushState(null, '', p !== '/' ? p : m === 'reg' ? '/#royxat' : m === 'login' ? '/#kirish' : '/'); };
-  useEffect(() => { const back = () => setModeState(initial()); window.addEventListener('popstate', back); return () => window.removeEventListener('popstate', back); }, []);
-  const navigate = useNavigate();
-  const onHome = window.location.pathname === '/';
-  // Bosh sahifadan kirilganda — bizneslar ro'yxatiga; boshqa sahifa manzilida — o'sha sahifaning o'zi
-  const login = bare => <LoginForm bare={bare} onDone={() => { if (onHome) window.location.href = '/bizneslar'; else window.location.reload(); }} alt={<p className="auth-alt">Hisobingiz yo‘qmi? <button type="button" onClick={() => setMode('reg')}>Ro‘yxatdan o‘ting — ekspress diagnostika bepul</button></p>} />;
-  // Boshqa sahifa manzili (masalan, /d/...) ochilganda — oddiy kirish sahifasi
-  if (!onHome) return mode === 'reg' ? <RegisterForm onLogin={() => setMode('login')} /> : login(false);
-  // Bosh sahifada kirish va ro'yxatdan o'tish — landing ustida modal oyna
-  return (
-    <>
-      <Landing onRegister={() => navigate('/diagnostika')} onLogin={() => setMode('login')} />
-      {mode !== 'landing' && (
-        <AuthModal onClose={() => setMode('landing')}>
-          {mode === 'login' ? login(true) : <RegisterForm bare onLogin={() => setMode('login')} />}
-        </AuthModal>
-      )}
-    </>
-  );
+  // Bosh sahifa (/) — statik portfolio (public/portfolio). Platformaning ichki sahifalarida mehmon kirish oynasini ko'radi;
+  // #royxat — ro'yxatdan o'tish. Kirgandan keyin o'sha sahifaning o'zi qayta yuklanadi.
+  const [mode, setMode] = useState(window.location.hash === '#royxat' ? 'reg' : 'login');
+  if (mode === 'reg') return <RegisterForm onLogin={() => setMode('login')} />;
+  return <LoginForm onDone={() => window.location.reload()} alt={<p className="auth-alt">Hisobingiz yo‘qmi? <button type="button" onClick={() => setMode('reg')}>Ro‘yxatdan o‘ting — ekspress diagnostika bepul</button></p>} />;
 }
 
 export function AuthModal({ onClose, children }) {

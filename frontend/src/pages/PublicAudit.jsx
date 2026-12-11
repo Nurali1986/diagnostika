@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { api } from '../api.js';
 import { scoreOf } from '../lib/model.js';
 import { tierQuestions, tierOf } from '../lib/tiers.js';
@@ -79,7 +78,7 @@ export default function PublicAudit() {
     <div className="ld fd">
       <header className="ld-nav"><div className="ld-wrap">
         <Logo />
-        <nav><Link to="/">Bosh sahifa</Link></nav>
+        <nav><a href="/">Bosh sahifa</a></nav>
         <div className="ld-nav-a">
           <button className="ld-link" onClick={() => setModal('login')}>Kirish</button>
           <button className="ld-btn" disabled={!done} onClick={() => setModal('result')}>Natijani ko‘rish</button>

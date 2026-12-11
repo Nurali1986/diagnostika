@@ -1,6 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route, Navigate, Outlet, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import './styles/legacy.css';
 import './styles/app.css';
 import { AuthGate, useAuth } from './auth.jsx';
@@ -28,18 +28,11 @@ import TarifPage from './pages/TarifPage.jsx';
 import ConsultPage from './pages/ConsultPage.jsx';
 import AdminRequests from './pages/AdminRequests.jsx';
 import PublicAudit from './pages/PublicAudit.jsx';
-import Landing from './pages/Landing.jsx';
 
 // Ichki sahifalar faqat tizimga kirgan foydalanuvchiga ochiladi
 const Private = () => <AuthGate><Outlet /></AuthGate>;
-// Bosh sahifa: biznes egasi uchun — tijorat taklifi (landing), jamoa a'zolari uchun — bizneslar ro'yxati
-const Root = () => {
-  const { user } = useAuth();
-  const nav = useNavigate();
-  return user.role === 'ega' ? <Landing user={user} onRegister={() => nav('/bizneslar')} onLogin={() => nav('/bizneslar')} /> : <Navigate to="/bizneslar" replace />;
-};
 // Rol bo'yicha cheklangan sahifalar (server ham alohida tekshiradi)
-const Only = ({ admin, children }) => { const a = useAuth(); return (admin ? a.isAdmin : a.isFull) ? children : <Navigate to="/" replace />; };
+const Only = ({ admin, children }) => { const a = useAuth(); return (admin ? a.isAdmin : a.isFull) ? children : <Navigate to="/bizneslar" replace />; };
 // Biznes ichidagi sahifa: huquq bo'lmasa Dashboardga qaytaradi
 const Need = ({ can, children }) => { const d = useDiag(); return can(d) ? children : <Navigate to=".." replace />; };
 
@@ -54,7 +47,8 @@ createRoot(document.getElementById('root')).render(
       {/* Ochiq bepul diagnostika — ro'yxatdan o'tmasdan */}
       <Route path="/diagnostika" element={<PublicAudit />} />
       <Route element={<Private />}>
-        <Route path="/" element={<Root />} />
+        {/* «/» — statik portfolio (nginx beradi); ilova ichida bosh sahifa — kabinet */}
+        <Route path="/" element={<Navigate to="/bizneslar" replace />} />
         <Route path="/bizneslar" element={<Home />} />
         <Route path="/d/:id" element={<DiagLayout />}>
           <Route index element={<Dashboard />} />
@@ -85,7 +79,7 @@ createRoot(document.getElementById('root')).render(
         <Route path="/admin/voronka" element={<Only admin><AdminStages /></Only>} />
         <Route path="/admin/narxlar" element={<Only><AdminPrices /></Only>} />
         <Route path="/admin/benchmarks" element={<Only><AdminBench /></Only>} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<Navigate to="/bizneslar" replace />} />
       </Route>
     </Routes>
   </BrowserRouter>
