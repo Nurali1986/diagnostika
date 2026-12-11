@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIZIM Digital — Nurali Ishburiyev | Bizneslarni tizimlashtirish va AI agentlar</title>
+  <meta name="description" content="Nurali Sadullayevich Ishburiyev — bizneslarni tizimlashtirish mutaxassisi va AI agentlar konstruktori. Biznes diagnostika, o‘quv markazlari uchun Sahab ERP joriy qilish, moliyaviy model. TIZIM Digital — tizimchibek.uz">
+  <link rel="canonical" href="https://tizimchibek.uz/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tizimchibek.uz/">
+  <meta property="og:title" content="TIZIM Digital — Nurali Ishburiyev">
+  <meta property="og:description" content="Bizneslarni tizimlashtirish, biznes diagnostika, Sahab ERP joriy qilish va AI agentlar.">
+  <meta property="og:image" content="https://tizimchibek.uz/img/nurali.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Cpath d='M25 10H85V26H32L22 36V44H8V27L25 10Z' fill='%23C87D4B'/%3E%3Cpath d='M75 70H15V54H68L78 44V36H92V53L75 70Z' fill='%231E3A8A'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-dark: #070d16;
+      --bg-panel: rgba(15, 25, 42, 0.55);
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --border-glass: rgba(255, 255, 255, 0.11);
+      --accent-gold: #c87d4b;
+      --accent-gold-glow: rgba(200, 125, 75, 0.35);
+      --accent-teal: #2dd4bf;
+      --navy-brand: #0f1b33;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(200, 125, 75, 0.14), transparent 35%),
+        radial-gradient(circle at 88% 20%, rgba(45, 212, 191, 0.12), transparent 40%),
+        radial-gradient(circle at 18% 65%, rgba(15, 27, 51, 0.65), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(200, 125, 75, 0.12), transparent 40%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 25px 15px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    section[id] { scroll-margin-top: 20px; }
+
+    .floating-cube {
+      position: fixed;
+      background: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(200,125,75,0.04));
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      z-index: 0;
+      pointer-events: none;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+      animation: floatAnim 9s ease-in-out infinite;
+    }
+    .cube-1 { top: 5%; right: 5%; width: 85px; height: 85px; }
+    .cube-2 { top: 26%; left: 3%; width: 55px; height: 55px; animation-delay: 2s; }
+    .cube-3 { top: 58%; right: 3%; width: 65px; height: 65px; animation-delay: 4s; }
+    .cube-4 { bottom: 10%; left: 4%; width: 70px; height: 70px; animation-delay: 1s; }
+    @keyframes floatAnim {
+      0%, 100% { transform: translateY(0) rotate(18deg); }
+      50% { transform: translateY(-18px) rotate(26deg); }
+    }
+    @media (prefers-reduced-motion: reduce) { .floating-cube { animation: none; } html { scroll-behavior: auto; } }
+
+    .top-banner, .bottom-banner {
+      text-align: center; font-size: 0.85rem; letter-spacing: 3px; color: var(--text-muted);
+      text-transform: uppercase; margin: 10px 0 22px; position: relative; z-index: 2;
+    }
+    .bottom-banner { margin: 35px 0 10px; }
+
+    .portfolio-wrapper { max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; }
+
+    .glass {
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.6px;
+      text-transform: uppercase; border-radius: 8px; cursor: pointer; transition: all 0.3s ease;
+      text-decoration: none; border: none;
+    }
+    .btn-primary { background: rgba(200, 125, 75, 0.16); border: 1px solid var(--accent-gold); color: #f3b58b; box-shadow: 0 0 15px var(--accent-gold-glow); }
+    .btn-primary:hover { background: var(--accent-gold); color: #070d16; box-shadow: 0 0 24px rgba(200, 125, 75, 0.6); }
+    .btn-teal { background: rgba(45, 212, 191, 0.14); border: 1px solid var(--accent-teal); color: var(--accent-teal); }
+    .btn-teal:hover { background: var(--accent-teal); color: #070d16; }
+    .btn-outline { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-glass); color: var(--text-main); }
+    .btn-outline:hover { border-color: var(--accent-gold); background: rgba(255, 255, 255, 0.1); }
+    .btn:disabled { opacity: .6; cursor: wait; }
+
+    /* ================= HERO & NAVBAR ================= */
+    .hero-container {
+      padding: 22px 28px 0; margin-bottom: 24px; position: relative; overflow: hidden;
+      background: linear-gradient(145deg, rgba(15, 27, 51, 0.88), rgba(7, 13, 22, 0.92));
+    }
+    .navbar {
+      display: flex; justify-content: space-between; align-items: center; padding: 12px 22px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-glass);
+      border-radius: 14px; margin-bottom: 32px; gap: 16px;
+    }
+    .brand-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1; }
+    .brand-title { font-size: 1.15rem; font-weight: 800; letter-spacing: 2px; color: #ffffff; }
+    .brand-sub { font-size: 0.62rem; letter-spacing: 4.5px; color: var(--accent-gold); margin-top: 3px; font-weight: 600; }
+    .nav-links { display: flex; gap: 22px; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none; font-size: 0.74rem; font-weight: 500;
+      letter-spacing: 0.8px; text-transform: uppercase; padding-bottom: 4px; transition: 0.3s;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a.active, .nav-links a:hover { color: var(--text-main); border-bottom-color: var(--accent-gold); }
+    .nav-socials { display: flex; gap: 14px; align-items: center; }
+    .nav-socials a { color: var(--text-muted); font-size: 0.95rem; transition: 0.3s; }
+    .nav-socials a:hover { color: var(--accent-gold); transform: translateY(-2px); }
+
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr 1fr; align-items: center; gap: 22px; min-height: 350px; }
+    .hero-card-left {
+      padding: 26px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-glass);
+      border-radius: 16px; backdrop-filter: blur(12px); z-index: 2; margin-bottom: 32px;
+    }
+    .hero-badge {
+      display: inline-block; font-size: 0.7rem; font-weight: 600; color: var(--accent-teal);
+      background: rgba(45, 212, 191, 0.1); border: 1px solid rgba(45, 212, 191, 0.3);
+      padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; letter-spacing: 0.5px;
+    }
+    .hero-card-left h1 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; color: #e2e8f0; margin-bottom: 6px; }
+    .hero-card-left .highlight-name { display: block; font-size: 1.55rem; font-weight: 800; color: var(--accent-gold); margin-bottom: 12px; line-height: 1.2; }
+    .hero-card-left p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 20px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .hero-portrait { display: flex; justify-content: center; align-items: flex-end; height: 100%; z-index: 3; align-self: end; }
+    .hero-portrait img {
+      width: 290px; max-width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 8%;
+      border-radius: 16px 16px 0 0;
+      filter: drop-shadow(0 0 25px rgba(200, 125, 75, 0.25));
+      mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+    }
+
+    .hero-widgets { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; z-index: 2; }
+    .ui-widget-card { padding: 16px; background: rgba(255, 255, 255, 0.045); border: 1px solid var(--border-glass); border-radius: 14px; backdrop-filter: blur(14px); }
+    .widget-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .widget-avatar {
+      width: 34px; height: 34px; border-radius: 9px; background: rgba(200, 125, 75, 0.2);
+      border: 1px solid var(--accent-gold); display: flex; align-items: center; justify-content: center;
+      color: var(--accent-gold); font-size: 0.9rem; flex-shrink: 0;
+    }
+    .stat-row { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 5px; }
+    .stat-row strong { color: var(--accent-teal); }
+    .progress-bar { height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent-gold), var(--accent-teal)); border-radius: 4px; }
+
+    /* ================= PORTFOLIO (to'liq kenglik) ================= */
+    .portfolio-panel { padding: 26px; margin-bottom: 24px; }
+    .section-title { text-align: center; font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; letter-spacing: 0.5px; color: #ffffff; }
+    .section-sub { text-align: center; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 20px; }
+    .section-title.solo { margin-bottom: 18px; }
+
+    .pf-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .pf-card {
+      display: flex; flex-direction: column; background: var(--bg-card); border: 1px solid var(--border-glass);
+      border-radius: 16px; overflow: hidden; transition: 0.3s;
+    }
+    .pf-card:hover { border-color: rgba(200, 125, 75, 0.55); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+    .pf-card.featured { border-color: rgba(45, 212, 191, 0.45); }
+    .pf-top {
+      position: relative; padding: 18px 20px; min-height: 150px;
+      background: linear-gradient(135deg, #0f1b33, #091220); border-bottom: 1px solid var(--border-glass);
+      display: flex; gap: 16px; align-items: center;
+    }
+    .pf-icon {
+      width: 58px; height: 58px; border-radius: 14px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; color: var(--accent-gold); background: rgba(200,125,75,.12); border: 1px solid rgba(200,125,75,.35);
+    }
+    .pf-card.featured .pf-icon { color: var(--accent-teal); background: rgba(45,212,191,.1); border-color: rgba(45,212,191,.35); }
+    .pf-label { font-size: 0.64rem; color: var(--accent-teal); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+    .pf-top h3 { font-size: 1.02rem; font-weight: 800; line-height: 1.3; }
+    .pf-top .pf-domain { font-size: 0.7rem; color: var(--text-muted); margin-top: 4px; }
+    .pf-ribbon {
+      position: absolute; top: 12px; right: 12px; font-size: 0.6rem; font-weight: 700; letter-spacing: .6px; text-transform: uppercase;
+      padding: 3px 8px; border-radius: 20px; background: rgba(45,212,191,.15); color: var(--accent-teal); border: 1px solid rgba(45,212,191,.4);
+    }
+    .pf-ribbon.gold { background: rgba(200,125,75,.15); color: #f3b58b; border-color: rgba(200,125,75,.45); }
+    .pf-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .pf-body p { font-size: 0.76rem; color: var(--text-muted); line-height: 1.55; }
+    .pf-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+    .pf-list li { font-size: 0.7rem; color: #cbd5e1; display: flex; gap: 7px; align-items: flex-start; line-height: 1.4; }
+    .pf-list li i { color: var(--accent-teal); font-size: 0.68rem; margin-top: 3px; }
+    .pf-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 4px; }
+
+    /* ================= ASOSIY IKKI USTUNLI LAYOUT ================= */
+    .main-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .column-panel { padding: 26px; display: flex; flex-direction: column; gap: 30px; }
+
+    .about-card {
+      display: grid; grid-template-columns: 135px 1fr; gap: 18px; padding: 18px; background: var(--bg-card);
+      border: 1px solid var(--border-glass); border-radius: 14px; align-items: center;
+    }
+    .about-card img {
+      width: 100%; height: 165px; object-fit: cover; object-position: 50% 10%; border-radius: 10px;
+      border: 1px solid var(--border-glass); background: #0f1b33;
+    }
+    .about-info h3 { font-size: 1rem; color: var(--accent-gold); margin-bottom: 8px; }
+    .about-info p { font-size: 0.74rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 12px; }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .about-tags span { font-size: 0.64rem; padding: 3px 8px; border-radius: 5px; background: rgba(255,255,255,0.06); border: 1px solid var(--border-glass); color: #cbd5e1; }
+
+    .project-card {
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; padding: 16px; background: var(--bg-card);
+      border: 1px solid var(--border-glass); border-radius: 14px; align-items: center; margin-bottom: 14px;
+    }
+    .project-card.reverse { grid-template-columns: 1fr 1.1fr; }
+    .project-preview {
+      height: 140px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-glass); position: relative;
+      background: linear-gradient(135deg, #0f1b33, #091220); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 12px; text-align: center;
+    }
+    .project-preview i { font-size: 2.2rem; color: var(--accent-gold); margin-bottom: 8px; }
+    .project-preview span { font-size: 0.68rem; color: var(--accent-teal); font-weight: 600; letter-spacing: 0.5px; }
+    .project-details h4 { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; line-height: 1.35; margin-bottom: 8px; color: #f1f5f9; }
+    .project-details p { font-size: 0.7rem; color: var(--text-muted); line-height: 1.48; margin-bottom: 12px; }
+
+    .skills-box { padding: 20px; background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 14px; }
+    .skills-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .skill-tile { background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border-glass); border-radius: 10px; padding: 14px 8px; text-align: center; transition: 0.3s; }
+    .skill-tile:hover { border-color: var(--accent-gold); transform: translateY(-3px); box-shadow: 0 6px 18px rgba(200, 125, 75, 0.18); }
+    .skill-tile i { font-size: 1.45rem; margin-bottom: 8px; display: block; }
+    .skill-tile strong { font-size: 0.74rem; color: #ffffff; display: block; margin-bottom: 3px; }
+    .skill-tile span { font-size: 0.62rem; color: var(--text-muted); display: block; line-height: 1.3; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .service-card { padding: 15px 10px; background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 12px; text-align: center; transition: 0.3s; }
+    .service-card:hover { border-color: var(--accent-teal); }
+    .service-icon-box {
+      height: 52px; background: rgba(200, 125, 75, 0.08); border: 1px solid rgba(200, 125, 75, 0.25); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 10px; color: var(--accent-gold); font-size: 1.3rem;
+    }
+    .service-card h4 { font-size: 0.76rem; margin-bottom: 6px; color: #ffffff; }
+    .service-card p { font-size: 0.64rem; color: var(--text-muted); line-height: 1.42; }
+
+    .process-wrapper { padding: 14px 8px; position: relative; }
+    .process-steps { display: flex; justify-content: space-between; align-items: center; position: relative; margin: 25px 0; }
+    .process-steps::before {
+      content: ""; position: absolute; top: 50%; left: 8%; right: 8%; height: 2px;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-teal), var(--accent-gold)); z-index: 1;
+    }
+    .step-item { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; width: 19%; text-align: center; }
+    .step-badge {
+      width: 34px; height: 34px; border-radius: 8px; background: #0f1b33; border: 1px solid var(--accent-gold);
+      color: var(--accent-gold); font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 12px rgba(200, 125, 75, 0.3);
+    }
+    .step-label { font-size: 0.64rem; color: #cbd5e1; margin-top: 8px; line-height: 1.3; font-weight: 500; }
+    .step-item.top-label .step-label { order: -1; margin-top: 0; margin-bottom: 8px; }
+
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .testimonial-card { padding: 14px 10px; background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 12px; text-align: center; }
+    .testimonial-card p { font-size: 0.65rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 10px; font-style: italic; }
+    .client-badge { display: inline-block; font-size: 0.65rem; font-weight: 600; color: var(--accent-teal); }
+
+    .contact-box { padding: 20px; background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 14px; }
+    .contact-direct-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .direct-item {
+      display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 6px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-glass); border-radius: 8px;
+      color: #e2e8f0; text-decoration: none; font-size: 0.66rem; transition: 0.3s;
+    }
+    .direct-item:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .glass-input {
+      width: 100%; padding: 10px 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-glass);
+      border-radius: 8px; color: var(--text-main); font-size: 0.75rem; outline: none; transition: 0.3s;
+    }
+    .glass-input:focus { border-color: var(--accent-gold); box-shadow: 0 0 10px rgba(200, 125, 75, 0.25); }
+    select.glass-input { margin-bottom: 12px; appearance: none; cursor: pointer; }
+    select.glass-input option { background: #0f1b33; color: #fff; }
+    textarea.glass-input { height: 80px; resize: none; margin-bottom: 14px; }
+    .form-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-msg { font-size: 0.72rem; margin-top: 12px; padding: 10px 12px; border-radius: 8px; display: none; line-height: 1.45; }
+    .form-msg.ok { display: block; background: rgba(45,212,191,.1); border: 1px solid rgba(45,212,191,.4); color: #99f6e4; }
+    .form-msg.err { display: block; background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.4); color: #fecaca; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    .cta-banner {
+      padding: 22px; background: linear-gradient(135deg, rgba(200, 125, 75, 0.16), rgba(15, 27, 51, 0.65));
+      border: 1px solid rgba(200, 125, 75, 0.35); border-radius: 14px; text-align: center;
+    }
+    .cta-banner h3 { font-size: 0.95rem; letter-spacing: 0.5px; margin-bottom: 6px; color: #ffffff; }
+    .cta-banner p { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 14px; }
+    .cta-banner .hero-btns { justify-content: center; }
+
+    .panel-footer {
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.68rem; color: var(--text-muted);
+      padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); gap: 10px; flex-wrap: wrap;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-btns { justify-content: center; }
+      .hero-portrait { order: -1; }
+      .hero-portrait img { width: 240px; }
+      .hero-widgets { text-align: left; }
+      .main-columns { grid-template-columns: 1fr; }
+      .pf-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 580px) {
+      body { padding: 14px 8px; }
+      .hero-container, .portfolio-panel, .column-panel { padding-left: 14px; padding-right: 14px; }
+      .navbar { padding: 10px 12px; }
+      .about-card, .project-card, .project-card.reverse { grid-template-columns: 1fr; }
+      .about-card img { height: 240px; }
+      .services-grid, .testimonials-grid, .contact-direct-links { grid-template-columns: 1fr; }
+      .skills-grid-3 { grid-template-columns: 1fr 1fr; }
+      .form-row, .form-actions, .pf-list { grid-template-columns: 1fr; }
+      .pf-top { flex-direction: column; align-items: flex-start; padding-top: 34px; }
+      .step-label { font-size: 0.56rem; }
+      .top-banner { font-size: .7rem; letter-spacing: 2px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-cube cube-1"></div>
+  <div class="floating-cube cube-2"></div>
+  <div class="floating-cube cube-3"></div>
+  <div class="floating-cube cube-4"></div>
+
+  <div class="top-banner">TIZIMCHIBEK.UZ — BIZNESLARNI TIZIMLASHTIRISH VA AI AGENTLAR</div>
+
+  <div class="portfolio-wrapper">
+
+    <!-- ================= HERO & NAVBAR ================= -->
+    <header class="glass hero-container">
+      <nav class="navbar">
+        <a href="/" class="brand-logo" aria-label="TIZIM Digital — bosh sahifa">
+          <svg width="38" height="30" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M25 10H85V26H32L22 36V44H8V27L25 10Z" fill="#C87D4B"/>
+            <path d="M75 70H15V54H68L78 44V36H92V53L75 70Z" fill="#1E3A8A"/>
+          </svg>
+          <div class="brand-text">
+            <span class="brand-title">TIZIM</span>
+            <span class="brand-sub">DIGITAL</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#portfolio" class="active">Portfolio</a></li>
+          <li><a href="#about">Men haqimda</a></li>
+          <li><a href="#skills">Ko‘nikmalar</a></li>
+          <li><a href="#services">Xizmatlar</a></li>
+          <li><a href="#process">Jarayon</a></li>
+          <li><a href="#contact">Aloqa</a></li>
+        </ul>
+
+        <div class="nav-socials">
+          <a href="https://t.me/nurali050" target="_blank" rel="noopener" title="Telegram: @nurali050" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="https://instagram.com/tizimchibek" target="_blank" rel="noopener" title="Instagram: @tizimchibek" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="tel:+998908278358" title="Telefon: +998 90 827 83 58" aria-label="Telefon"><i class="fa-solid fa-phone"></i></a>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <div class="hero-card-left">
+          <span class="hero-badge"><i class="fa-solid fa-microchip"></i> TIZIM Digital | tizimchibek.uz</span>
+          <h1>BIZNESLARNI TIZIMLASHTIRISH MUTAXASSISI &amp; AI AGENTLAR KONSTRUKTORI</h1>
+          <span class="highlight-name">Nurali Sadullayevich Ishburiyev</span>
+          <p>Biznesingizni tartibsizlikdan chiqarib, raqamlar asosida boshqariladigan va sun’iy intellekt (AI) agentlari yordamida avtopilotda ishlaydigan tizimga aylantiraman.</p>
+          <div class="hero-btns">
+            <a href="https://tizimmarkaz.tizimchibek.uz/diagnostika" class="btn btn-primary"><i class="fa-solid fa-stethoscope"></i> Bepul diagnostika</a>
+            <a href="https://t.me/nurali050" target="_blank" rel="noopener" class="btn btn-teal"><i class="fa-brands fa-telegram"></i> @nurali050</a>
+          </div>
+        </div>
+
+        <div class="hero-portrait">
+          <img src="/img/nurali.webp" width="290" height="362" alt="Nurali Sadullayevich Ishburiyev">
+        </div>
+
+        <div class="hero-widgets">
+          <div class="ui-widget-card">
+            <div class="widget-header">
+              <div class="widget-avatar"><i class="fa-solid fa-robot"></i></div>
+              <div>
+                <div style="font-size: 0.78rem; font-weight: 700; color: #fff;">AI Agentlar Konstruktori</div>
+                <div style="font-size: 0.65rem; color: var(--accent-teal);">24/7 Avtomatlashtirilgan Sotuv &amp; HR</div>
+              </div>
+            </div>
+            <div class="stat-row"><span>Sotuv bo‘limi samaradorligi</span><strong>+185%</strong></div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 88%;"></div></div>
+            <div class="stat-row"><span>Moliyaviy shaffoflik (P&amp;L / Cashflow)</span><strong>100%</strong></div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 96%;"></div></div>
+          </div>
+
+          <div class="ui-widget-card">
+            <div style="font-size: 0.72rem; color: var(--accent-gold); font-weight: 600; margin-bottom: 6px;">
+              <i class="fa-solid fa-chart-pie"></i> 6 ta asosiy bo‘lim integratsiyasi
+            </div>
+            <p style="font-size: 0.68rem; color: var(--text-muted); line-height: 1.45;">
+              Marketing • Sotuv • Moliya • HR • Boshqaruv • Product bo‘limlarini yagona KPI va reglamentlar ostida birlashtirish.
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= PORTFOLIO: loyihalar va mahsulotlar ================= -->
+    <section id="portfolio" class="glass portfolio-panel">
+      <h2 class="section-title">Portfolio — Loyihalar va Mahsulotlar</h2>
+      <p class="section-sub">Bizneslarni tizimlashtirish uchun o‘zim qurgan platformalar va joriy qiladigan tizimlar</p>
+
+      <div class="pf-grid">
+
+        <!-- Diagnostika platformasi -->
+        <article class="pf-card featured">
+          <div class="pf-top">
+            <span class="pf-ribbon">Bepul boshlash</span>
+            <div class="pf-icon"><i class="fa-solid fa-stethoscope"></i></div>
+            <div>
+              <div class="pf-label">Platforma · Tizim Markaz</div>
+              <h3>Biznes Diagnostika platformasi</h3>
+              <div class="pf-domain"><i class="fa-solid fa-globe"></i> tizimmarkaz.tizimchibek.uz</div>
+            </div>
+          </div>
+          <div class="pf-body">
+            <p>Mijoz yo‘li (CJM) va xodim yo‘li (EJM) bo‘yicha biznesingizni 35 ta savol orqali tekshiradi va qayerda pul yo‘qotayotganingizni raqamlarda ko‘rsatadi.</p>
+            <ul class="pf-list">
+              <li><i class="fa-solid fa-check"></i> CJM va EJM diagnostika</li>
+              <li><i class="fa-solid fa-check"></i> Voronka dashboard: hozir va maqsad</li>
+              <li><i class="fa-solid fa-check"></i> Bottleneck — eng tor joy</li>
+              <li><i class="fa-solid fa-check"></i> 30 / 60 / 90 kunlik yechim rejasi</li>
+            </ul>
+            <div class="pf-actions">
+              <a href="https://tizimmarkaz.tizimchibek.uz/diagnostika" class="btn btn-teal"><i class="fa-solid fa-play"></i> Bepul diagnostikadan o‘tish</a>
+              <a href="https://tizimmarkaz.tizimchibek.uz/" class="btn btn-outline"><i class="fa-solid fa-arrow-up-right-from-square"></i> Platformaga kirish</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sahab ERP -->
+        <article class="pf-card">
+          <div class="pf-top">
+            <span class="pf-ribbon gold">O‘quv markazlari uchun</span>
+            <div class="pf-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div>
+              <div class="pf-label">Joriy qilish xizmati</div>
+              <h3>Sahab ERP — o‘quv markazini bitta tizimda boshqarish</h3>
+              <div class="pf-domain"><i class="fa-solid fa-school"></i> O‘quv markazlari, kurslar, akademiyalar</div>
+            </div>
+          </div>
+          <div class="pf-body">
+            <p>O‘quv markazingizga Sahab ERP tizimini kalitini topshirib joriy qilaman: sozlash, eski ma’lumotlarni ko‘chirish, jamoani o‘qitish va ishga tushgandan keyin nazorat.</p>
+            <ul class="pf-list">
+              <li><i class="fa-solid fa-check"></i> O‘quvchilar bazasi, lidlar va guruhlar</li>
+              <li><i class="fa-solid fa-check"></i> Dars jadvali va davomat</li>
+              <li><i class="fa-solid fa-check"></i> To‘lovlar va qarzdorlik nazorati</li>
+              <li><i class="fa-solid fa-check"></i> O‘qituvchilar oyligi va hisobotlar</li>
+            </ul>
+            <div class="pf-actions">
+              <a href="#contact" class="btn btn-primary" data-service="Sahab ERP joriy qilish"><i class="fa-solid fa-paper-plane"></i> Joriy qilishga ariza</a>
+              <a href="https://t.me/nurali050" target="_blank" rel="noopener" class="btn btn-outline"><i class="fa-brands fa-telegram"></i> Savol berish</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tannarx kalkulyatori -->
+        <article class="pf-card">
+          <div class="pf-top">
+            <span class="pf-ribbon">Bepul vosita</span>
+            <div class="pf-icon"><i class="fa-solid fa-calculator"></i></div>
+            <div>
+              <div class="pf-label">Onlayn kalkulyator</div>
+              <h3>Tannarx va zararsizlik nuqtasi kalkulyatori</h3>
+              <div class="pf-domain"><i class="fa-solid fa-globe"></i> tizimchibek.uz/tannarx</div>
+            </div>
+          </div>
+          <div class="pf-body">
+            <p>Tovar, savdo yoki xizmat — har qanday biznes uchun: doimiy va o‘zgaruvchan xarajatlar, amortizatsiya va soliqni kiritib, to‘liq tannarx va zararsizlik nuqtasini grafik bilan ko‘ring.</p>
+            <ul class="pf-list">
+              <li><i class="fa-solid fa-check"></i> Har bir mahsulot/xizmat tannarxi</li>
+              <li><i class="fa-solid fa-check"></i> Zararsizlik nuqtasi grafigi</li>
+              <li><i class="fa-solid fa-check"></i> Sarmoyaning qoplanish muddati</li>
+              <li><i class="fa-solid fa-check"></i> Tayyor misollar: o‘quv markaz, zavod</li>
+            </ul>
+            <div class="pf-actions">
+              <a href="/tannarx/" class="btn btn-teal"><i class="fa-solid fa-calculator"></i> Hisoblab ko‘rish</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- AI agentlar -->
+        <article class="pf-card">
+          <div class="pf-top">
+            <div class="pf-icon"><i class="fa-solid fa-robot"></i></div>
+            <div>
+              <div class="pf-label">AI Konstruktor</div>
+              <h3>Biznes uchun AI agentlar</h3>
+              <div class="pf-domain"><i class="fa-solid fa-bolt"></i> Sotuv, HR va mijozlarga xizmat — 24/7</div>
+            </div>
+          </div>
+          <div class="pf-body">
+            <p>Takroriy ishlarni AI agentlarga topshiraman: mijozlar savollariga javob, lidlarni saralash, xodimlarni moslashtirish va hisobotlarni tayyorlash.</p>
+            <ul class="pf-list">
+              <li><i class="fa-solid fa-check"></i> Telegram / sayt uchun sotuv agenti</li>
+              <li><i class="fa-solid fa-check"></i> HR va onboarding yordamchisi</li>
+              <li><i class="fa-solid fa-check"></i> CRM va Google Sheets integratsiyasi</li>
+              <li><i class="fa-solid fa-check"></i> Rahbar uchun avtomatik hisobotlar</li>
+            </ul>
+            <div class="pf-actions">
+              <a href="#contact" class="btn btn-primary" data-service="AI agent yaratish"><i class="fa-solid fa-paper-plane"></i> AI agent buyurtma qilish</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= ASOSIY IKKI USTUNLI QISM ================= -->
+    <main class="main-columns">
+
+      <!-- ========== CHAP USTUN ========== -->
+      <div class="glass column-panel">
+
+        <section id="about" class="about-card">
+          <img src="/img/nurali.webp" alt="Nurali Ishburiyev" loading="lazy">
+          <div class="about-info">
+            <h3>Men haqimda</h3>
+            <p>13+ yillik strategik boshqaruv, tizimli nazorat va raqamli texnologiyalar tajribasiga ega mutaxassis. Biznes jarayonlarini noldan diagnostika qilish, moliyaviy modellarni qurish va zamonaviy AI agentlarni biznesga joriy etish orqali kompaniyalarni yangi bosqichga olib chiqaman.</p>
+            <div class="about-tags">
+              <span>TIZIM Digital asoschisi</span>
+              <span>Biznes Diagnostika</span>
+              <span>Sahab ERP joriy qilish</span>
+              <span>AI &amp; Avtomatizatsiya</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="solutions">
+          <h2 class="section-title solo">Asosiy Tizimlashtirish Yechimlari</h2>
+
+          <div class="project-card">
+            <div class="project-preview">
+              <i class="fa-solid fa-coins"></i>
+              <span>CASHFLOW • P&amp;L • TANNARX</span>
+            </div>
+            <div class="project-details">
+              <h4>Moliyaviy Boshqaruv va Model</h4>
+              <p>Korxonaning aniq tannarxini hisoblash, Cashflow (pul oqimi), P&amp;L (foyda va zararlar) hisobotlari hamda uzoq muddatli moliyaviy modelni ishlab chiqish.</p>
+              <a href="#contact" class="btn btn-primary" data-service="Moliyaviy model">Batafsil</a>
+            </div>
+          </div>
+
+          <div class="project-card reverse">
+            <div class="project-details">
+              <h4>Sotuv Tizimi va AI Agentlar</h4>
+              <p>Yuqori konversiyali sotuv skriptlarini yaratish, sotuvchilarni o‘qitish, KPI tizimi va mijozlar bilan 24/7 ishlovchi aqlli AI agentlarni qurish.</p>
+              <a href="#contact" class="btn btn-primary" data-service="Sotuv tizimi">Batafsil</a>
+            </div>
+            <div class="project-preview">
+              <i class="fa-solid fa-headset"></i>
+              <span>SOTUV SKRIPTLARI &amp; AI</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-preview">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>SAHAB ERP • O‘QUV MARKAZI</span>
+            </div>
+            <div class="project-details">
+              <h4>O‘quv Markazini Raqamlashtirish</h4>
+              <p>Sahab ERP orqali o‘quvchilar, guruhlar, davomat, to‘lovlar va o‘qituvchilar oyligini bitta tizimga yig‘ish — rahbar har kuni aniq raqamlarni ko‘radi.</p>
+              <a href="#contact" class="btn btn-primary" data-service="Sahab ERP joriy qilish">Batafsil</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="skills">
+          <div class="skills-box">
+            <h2 class="section-title solo">Biznes Bo‘limlari Bo‘yicha Ko‘nikmalar</h2>
+            <div class="skills-grid-3">
+              <div class="skill-tile"><i class="fa-solid fa-bullhorn" style="color:#f59e0b;"></i><strong>Marketing</strong><span>Strategik reja, voronka, lidogeneratsiya</span></div>
+              <div class="skill-tile"><i class="fa-solid fa-handshake" style="color:#2dd4bf;"></i><strong>Sotuv</strong><span>Skriptlar, CRM, sotuvchilarni o‘qitish</span></div>
+              <div class="skill-tile"><i class="fa-solid fa-chart-line" style="color:#38bdf8;"></i><strong>Moliya</strong><span>Cashflow, P&amp;L, Tannarx, Moliyaviy model</span></div>
+              <div class="skill-tile"><i class="fa-solid fa-users-gear" style="color:#c87d4b;"></i><strong>HR Tizimi</strong><span>Preboarding, Onboarding, Offboarding</span></div>
+              <div class="skill-tile"><i class="fa-solid fa-sitemap" style="color:#a855f7;"></i><strong>Boshqaruv</strong><span>SSP, KPI tizimi, reglamentlar, delegatsiya</span></div>
+              <div class="skill-tile"><i class="fa-solid fa-cubes" style="color:#10b981;"></i><strong>Product &amp; AI</strong><span>Mahsulot rivoji va AI agentlar integratsiyasi</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="services">
+          <h2 class="section-title solo">Strategik va Moliyaviy Xizmatlar</h2>
+          <div class="services-grid">
+            <div class="service-card"><div class="service-icon-box"><i class="fa-solid fa-magnifying-glass-chart"></i></div><h4>Biznes Diagnostika</h4><p>Kompaniyadagi og‘riqli nuqtalar va yo‘qotishlarni chuqur tahlil qilish.</p></div>
+            <div class="service-card"><div class="service-icon-box"><i class="fa-solid fa-compass"></i></div><h4>SSP va Strategiya</h4><p>Strategik rivojlanish rejasi (SSP) va marketing strategiyasini tuzish.</p></div>
+            <div class="service-card"><div class="service-icon-box"><i class="fa-solid fa-calculator"></i></div><h4>Moliyaviy Reja</h4><p>Tannarx hisobi, Cashflow, P&amp;L va to‘liq moliyaviy model qurish.</p></div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ========== O'NG USTUN ========== -->
+      <div class="glass column-panel">
+
+        <section>
+          <div class="skills-box">
+            <h2 class="section-title solo">AI &amp; Raqamli Boshqaruv Vositalari</h2>
+            <div class="skills-grid-3">
+              <div class="skill-tile"><i class="fa-solid fa-brain" style="color:#2dd4bf;"></i><strong>AI Agentlar</strong><span>ChatGPT, Gemini, Claude, API integratsiya</span></div>
+              <div class="skill-tile"><i class="fa-solid fa-graduation-cap" style="color:#c87d4b;"></i><strong>Sahab ERP</strong><span>O‘quv markazlari uchun boshqaruv tizimi</span></div>
+              <div class="skill-tile"><i class="fa-solid fa-table" style="color:#10b981;"></i><strong>Google Sheets</strong><span>Avtomatlashtirilgan moliya va KPI jadvallar</span></div>
+              <div class="skill-tile"><i class="fa-solid fa-list-check" style="color:#a855f7;"></i><strong>ClickUp / Gantt</strong><span>Loyihalar va vazifalar nazorati</span></div>
+              <div class="skill-tile"><i class="fa-solid fa-filter-circle-dollar" style="color:#f59e0b;"></i><strong>CRM Tizimlar</strong><span>AmoCRM / Bitrix24 sotuv voronkasi</span></div>
+              <div class="skill-tile"><i class="fa-solid fa-code" style="color:#38bdf8;"></i><strong>Vibe Coding</strong><span>Web, HTML/CSS/JS, SQL asoslari</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="section-title solo">Sotuv, HR va AI Xizmatlari</h2>
+          <div class="services-grid">
+            <div class="service-card"><div class="service-icon-box"><i class="fa-solid fa-comments-dollar"></i></div><h4>Sotuv Bo‘limi</h4><p>Sotuv skriptlarini yozish, menejerlarni o‘qitish va KPI o‘rnatish.</p></div>
+            <div class="service-card"><div class="service-icon-box"><i class="fa-solid fa-user-plus"></i></div><h4>HR &amp; Onboarding</h4><p>Preboarding, onboarding, offboarding va xodimlar bilan tizimli ishlash.</p></div>
+            <div class="service-card"><div class="service-icon-box"><i class="fa-solid fa-graduation-cap"></i></div><h4>Sahab ERP</h4><p>O‘quv markazlariga Sahab ERP ni sozlash, ma’lumot ko‘chirish va jamoani o‘qitish.</p></div>
+          </div>
+        </section>
+
+        <section id="process" class="process-wrapper">
+          <h2 class="section-title solo">Tizimlashtirish Jarayoni</h2>
+          <div class="process-steps">
+            <div class="step-item"><div class="step-badge">01</div><span class="step-label">Biznes Diagnostika</span></div>
+            <div class="step-item top-label"><div class="step-badge">02</div><span class="step-label">SSP &amp; Moliyaviy Model</span></div>
+            <div class="step-item"><div class="step-badge">03</div><span class="step-label">Sotuv &amp; HR Reglament</span></div>
+            <div class="step-item top-label"><div class="step-badge">04</div><span class="step-label">ERP &amp; AI Agentlar</span></div>
+            <div class="step-item"><div class="step-badge">05</div><span class="step-label">KPI Nazorat &amp; O‘sish</span></div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="section-title solo">Tizimlashtirishdan Olinadigan Natijalar</h2>
+          <div class="testimonials-grid">
+            <div class="testimonial-card"><p>"Egasining operatsion ishlardan chiqishi va biznesning aniq reglamentlar asosida ishlashi."</p><span class="client-badge"><i class="fa-solid fa-check-circle"></i> Boshqaruv erkinligi</span></div>
+            <div class="testimonial-card"><p>"Har bir so‘m daromad va xarajatning Cashflow va P&amp;L orqali shaffof ko‘rinishi."</p><span class="client-badge"><i class="fa-solid fa-check-circle"></i> Moliyaviy nazorat</span></div>
+            <div class="testimonial-card"><p>"Yangi xodimlarning tez moslashuvi (Onboarding) va AI agentlar orqali tezkor sotuv."</p><span class="client-badge"><i class="fa-solid fa-check-circle"></i> Kuchli jamoa &amp; AI</span></div>
+          </div>
+        </section>
+
+        <section id="contact">
+          <h2 class="section-title solo">Bog‘lanish va Konsultatsiya</h2>
+          <div class="contact-box">
+            <div class="contact-direct-links">
+              <a href="tel:+998908278358" class="direct-item"><i class="fa-solid fa-phone" style="color: var(--accent-gold);"></i> +998 90 827 83 58</a>
+              <a href="https://t.me/nurali050" target="_blank" rel="noopener" class="direct-item"><i class="fa-brands fa-telegram" style="color: var(--accent-teal);"></i> @nurali050</a>
+              <a href="https://instagram.com/tizimchibek" target="_blank" rel="noopener" class="direct-item"><i class="fa-brands fa-instagram" style="color: #e1306c;"></i> @tizimchibek</a>
+            </div>
+
+            <form id="leadForm" novalidate>
+              <div class="form-row">
+                <input type="text" name="name" class="glass-input" placeholder="Ismingiz" autocomplete="name" required>
+                <input type="tel" name="phone" class="glass-input" placeholder="Telefon raqamingiz (+998...)" autocomplete="tel" required>
+              </div>
+              <select name="service" class="glass-input" aria-label="Xizmat">
+                <option value="Biznes diagnostika">Biznes diagnostika</option>
+                <option value="Sahab ERP joriy qilish">Sahab ERP joriy qilish (o‘quv markazi)</option>
+                <option value="Moliyaviy model">Moliyaviy model / Tannarx</option>
+                <option value="Sotuv tizimi">Sotuv bo‘limi va skriptlar</option>
+                <option value="HR tizimi">HR va onboarding</option>
+                <option value="AI agent yaratish">AI agent yaratish</option>
+              </select>
+              <textarea name="note" class="glass-input" placeholder="Biznesingiz sohasi va qaysi bo‘limni tizimlashtirmoqchisiz?"></textarea>
+              <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Ariza qoldirish</button>
+                <a href="https://t.me/nurali050" target="_blank" rel="noopener" class="btn btn-teal"><i class="fa-brands fa-telegram"></i> Telegramda yozish</a>
+              </div>
+              <div class="form-msg" id="formMsg" role="status"></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="cta-banner">
+          <h3>BIZNESINGIZNI TIZIMLASHTIRISHGA TAYYORMISIZ?</h3>
+          <p>Bepul onlayn diagnostikadan o‘ting yoki hoziroq qo‘ng‘iroq qilib o‘sish nuqtalarini aniqlang.</p>
+          <div class="hero-btns">
+            <a href="https://tizimmarkaz.tizimchibek.uz/diagnostika" class="btn btn-teal"><i class="fa-solid fa-stethoscope"></i> Bepul diagnostika</a>
+            <a href="tel:+998908278358" class="btn btn-primary"><i class="fa-solid fa-phone-volume"></i> +998 90 827 83 58</a>
+          </div>
+        </section>
+
+        <footer class="panel-footer">
+          <span>&copy; <span id="yr">2026</span> <strong>tizimchibek.uz</strong> — Barcha huquqlar himoyalangan.</span>
+          <strong>TIZIM DIGITAL</strong>
+        </footer>
+
+      </div>
+    </main>
+
+  </div>
+
+  <div class="bottom-banner">TIZIM DIGITAL • NURALI SADULLAYEVICH ISHBURIYEV • TIZIMCHIBEK.UZ</div>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // «Batafsil» / «Ariza» tugmalari formadagi xizmatni oldindan tanlaydi
+    const form = document.getElementById('leadForm');
+    document.querySelectorAll('[data-service]').forEach(a => a.addEventListener('click', () => {
+      form.service.value = a.dataset.service;
+    }));
+
+    // Navigatsiyada joriy bo'limni belgilash
+    const links = [...document.querySelectorAll('.nav-links a')];
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-40% 0px -55% 0px' });
+    links.forEach(l => { const s = document.querySelector(l.getAttribute('href')); if (s) io.observe(s); });
+
+    // Ariza — Tizim Markaz platformasining arizalar bo'limiga tushadi (/api/public/consult, nginx orqali)
+    const msg = document.getElementById('formMsg');
+    const show = (cls, text) => { msg.className = 'form-msg ' + cls; msg.textContent = text; };
+    form.addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const name = form.name.value.trim();
+      const digits = form.phone.value.replace(/\D/g, '');
+      if (name.length < 2) return show('err', 'Ismingizni kiriting.');
+      if (digits.length < 9) return show('err', 'Telefon raqamini to‘liq kiriting, masalan: +998 90 123 45 67');
+      const btn = form.querySelector('button[type=submit]');
+      btn.disabled = true;
+      try {
+        const r = await fetch('/api/public/consult', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name, phone: form.phone.value, business: form.service.value,
+            note: form.note.value.trim(), website: form.website.value,
+          }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || 'Yuborib bo‘lmadi');
+        form.reset();
+        show('ok', 'Rahmat! Arizangiz qabul qilindi — Nurali Ishburiyev tez orada siz bilan bog‘lanadi.');
+      } catch (e) {
+        show('err', (e.message || 'Xatolik') + '. Iltimos, +998 90 827 83 58 raqamiga qo‘ng‘iroq qiling yoki Telegramda yozing.');
+      } finally { btn.disabled = false; }
+    });
+  </script>
+</body>
+</html>
